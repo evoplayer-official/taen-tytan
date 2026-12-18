@@ -113,7 +113,7 @@
     position: relative;
     width: 100%;
     padding-bottom: 56.25%;
-    margin-bottom: 60px;
+    margin-bottom: 0;
     border-radius: 4px;
     overflow: hidden;
     background: #111;
@@ -131,6 +131,19 @@
     width: 100%; height: 100%;
     border: none;
   }
+
+  .video-item { margin-bottom: 60px; }
+  .video-tit {
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #9E7B38;
+    margin-top: 14px;
+  }
+  .video-tit:empty { display: none; }
 
   /* ===== PLAY: sigillo dorato che crepita ===== */
   .play-btn {
@@ -751,13 +764,7 @@
 
   <p class="quote" data-i18n="quote">«La cosa più grande della tua vita non si lascia guardare intera, eppure ci stai dentro.»</p>
 
-  <div class="video-wrap" id="box1">
-    <button class="play-btn" aria-label="Riproduci il video" onclick="apriVideo('box1','https://peertube.uno/w/f33ESe1NpJXN7fft5hr1mS')"><span>▶</span></button>
-  </div>
-
-  <div class="video-wrap" id="box2">
-    <button class="play-btn" aria-label="Riproduci il video" onclick="apriVideo('box2','https://peertube.uno/w/hAhRX1ML9RGQgVaSBXuV3s')"><span>▶</span></button>
-  </div>
+  <div id="video-lista"></div>
 
   <p class="section-title" data-i18n="mondo_titolo">Il mondo</p>
   <p class="gallery-sub"><span data-i18n="lavori">Lavori in corso</span> · <span data-i18n="ultimo_agg">ultimo aggiornamento</span>: <span id="aggiornamento"></span></p>
@@ -815,7 +822,7 @@
      Le date si scrivono nel formato  AAAA-MM-GG  (es. 2026-11-15):
      la pagina le mostra da sola nella lingua giusta.
      ===================================================================== */
-  var AGGIORNATO = '2026-11-15';
+  var AGGIORNATO = '2026-12-18';
 
   /* Descrizione generale: vale per tutte le foto.
      BREVE = sopra la griglia; LUNGO = nella foto ingrandita. */
@@ -826,8 +833,17 @@
   var TESTO_LUNGO = "La capanna del Pescatore sorge sul lago a nord-est del villaggio di Ta'en. Qui ho rielaborato, con un pizzico di fantasia, un antico sistema di pesca nativo realmente esistito, ispirato ad alcune culture orientali diffuse e antiche.";
   var TESTO_LUNGO_EN = "The Fisherman's hut stands on the lake north-east of the village of Ta'en. Here I reworked, with a touch of imagination, an ancient native fishing system that really existed, inspired by some ancient and widespread Eastern cultures.";
 
+  /* Video: l'ordine qui è l'ordine in pagina. Per aggiungerne uno basta una riga nuova.
+     titolo e titolo_en sono facoltativi: se vuoti non compare nessuna scritta sotto il video. */
+  var VIDEO = [
+    { url: 'https://peertube.uno/w/f33ESe1NpJXN7fft5hr1mS', titolo: '', titolo_en: '' },
+    { url: 'https://peertube.uno/w/hAhRX1ML9RGQgVaSBXuV3s', titolo: '', titolo_en: '' },
+    { url: 'https://peertube.uno/w/iP1YMZbsunGVUtP2VvJRys', titolo: 'Eroe e Texture', titolo_en: 'Hero and Texture' }
+  ];
+
   /* Foto: file, titolo, descrizione, data, stato ('lavorazione' oppure 'finito').
-     file vuoto ('') = riquadro libero ("Prossimamente"). */
+     file vuoto ('') = riquadro libero ("Prossimamente").
+     senza_luogo: true = nell'ingrandimento non compare il testo generale sul villaggio/lago. */
   var FOTO = [
     {
       file: 'foto-01.webp',
@@ -882,6 +898,66 @@
       descrizione_en: "The walkway up close: posts and beams tied with ropes, the hanging lantern and the stone disc on the water.",
       data: '2026-11-15',
       stato: 'lavorazione'
+    },
+    {
+      file: 'foto-07.webp',
+      titolo: "L'eroe",
+      titolo_en: "The hero",
+      descrizione: "Il personaggio in piedi davanti al muro di pietra, avvolto da un alone dorato di particelle di luce.",
+      descrizione_en: "The character standing before the stone wall, wrapped in a golden halo of light particles.",
+      data: '2026-12-18',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-08.webp',
+      titolo: "Di schiena",
+      titolo_en: "From behind",
+      descrizione: "Il mantello bianco visto da dietro: spalline, polsini dorati e il lungo orlo che scende fino a terra.",
+      descrizione_en: "The white robe seen from behind: shoulder pieces, golden cuffs and the long hem falling to the ground.",
+      data: '2026-12-18',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-09.webp',
+      titolo: "Di profilo",
+      titolo_en: "In profile",
+      descrizione: "Il personaggio di profilo, con le rocce e la cascata alle spalle.",
+      descrizione_en: "The character in profile, with the rocks and the waterfall behind.",
+      data: '2026-12-18',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-10.webp',
+      titolo: "I ricami",
+      titolo_en: "The embroidery",
+      descrizione: "Dettaglio dello scollo e della spalla: ricami dorati sulla stoffa bianca e fascia in vita a trama rilevata.",
+      descrizione_en: "Detail of the neckline and shoulder: golden embroidery on the white cloth and a textured waist sash.",
+      data: '2026-12-18',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-11.webp',
+      titolo: "Il volto",
+      titolo_en: "The face",
+      descrizione: "Il viso del personaggio e le spalline con bottoni dorati e decori a trama sottile.",
+      descrizione_en: "The character's face and the shoulder pieces with golden buttons and fine patterned decoration.",
+      data: '2026-12-18',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-12.webp',
+      titolo: "In controluce",
+      titolo_en: "Backlit",
+      descrizione: "Il mantello in controluce, con il cielo e la roccia sullo sfondo.",
+      descrizione_en: "The robe backlit, with the sky and the rock in the background.",
+      data: '2026-12-18',
+      stato: 'lavorazione',
+      senza_luogo: true
     }
   ];
 
@@ -889,6 +965,11 @@
      Se ci sono più voci di DIARIO_VISIBILI, compare "Mostra tutto". */
   var DIARIO_VISIBILI = 5;
   var DIARIO = [
+    {
+      data: '2026-12-18',
+      testo: "Aggiunto un nuovo video, «Eroe e Texture», e sei immagini del personaggio, ancora in lavorazione.",
+      testo_en: "Added a new video, “Hero and Texture”, and six images of the character, still in progress."
+    },
     {
       data: '2026-11-15',
       testo: "Aggiunti il diario di sviluppo, la versione in inglese e l'iscrizione alle novità via email.",
@@ -912,26 +993,54 @@
   ];
   /* ===================================================================== */
 
-  var URL1 = 'https://peertube.uno/w/f33ESe1NpJXN7fft5hr1mS';
-  var URL2 = 'https://peertube.uno/w/hAhRX1ML9RGQgVaSBXuV3s';
+  /* ===== VIDEO: i riquadri si costruiscono dall'elenco VIDEO ===== */
+  function urlDi(id) {
+    var n = parseInt(String(id).replace('box', ''), 10) - 1;
+    return VIDEO[n] ? VIDEO[n].url : '';
+  }
+
+  function creaPlay(id) {
+    var b = document.createElement('button');
+    b.className = 'play-btn';
+    b.setAttribute('aria-label', window.uiTesto ? window.uiTesto('riproduci') : 'Riproduci il video');
+    b.innerHTML = '<span>▶</span>';
+    b.onclick = function(){ apriVideo(id, urlDi(id)); };
+    return b;
+  }
+
+  function costruisciVideo() {
+    var lista = document.getElementById('video-lista');
+    VIDEO.forEach(function (v, i) {
+      var item = document.createElement('div');
+      item.className = 'video-item';
+      var box = document.createElement('div');
+      box.className = 'video-wrap';
+      box.id = 'box' + (i + 1);
+      box.appendChild(creaPlay(box.id));
+      var cap = document.createElement('p');
+      cap.className = 'video-tit';
+      cap.id = 'video-tit-' + (i + 1);
+      item.appendChild(box);
+      item.appendChild(cap);
+      lista.appendChild(item);
+    });
+  }
 
   function chiudi(id) {
     var box = document.getElementById(id);
     var f = box.querySelector('iframe');
     if (f) {
       box.innerHTML = '';
-      var b = document.createElement('button');
-      b.className = 'play-btn';
-      b.setAttribute('aria-label', window.uiTesto ? window.uiTesto('riproduci') : 'Riproduci il video');
-      b.innerHTML = '<span>▶</span>';
-      b.onclick = function(){ apriVideo(id, id === 'box1' ? URL1 : URL2); };
-      box.appendChild(b);
+      box.appendChild(creaPlay(id));
     }
   }
 
   function apriVideo(id, url) {
     if (window.fulmine) window.fulmine();   /* un fulmine quando premi play */
-    chiudi(id === 'box1' ? 'box2' : 'box1');
+    /* si apre un solo video alla volta: gli altri tornano al pulsante play */
+    for (var i = 1; i <= VIDEO.length; i++) {
+      if ('box' + i !== id) chiudi('box' + i);
+    }
     var box = document.getElementById(id);
     box.innerHTML = '';
     var f = document.createElement('iframe');
@@ -939,6 +1048,8 @@
     f.setAttribute('allowfullscreen', '');
     box.appendChild(f);
   }
+
+  costruisciVideo();
 
   /* effetto torcia: la luce calda segue il mouse sul play */
   document.addEventListener('mousemove', function (e) {
@@ -1020,6 +1131,7 @@
     var lbDesc = document.getElementById('lb-desc');
     var lbLuogoTit = document.getElementById('lb-luogo-tit');
     var lbLuogoTxt = document.getElementById('lb-luogo-txt');
+    var lbLuogo = document.querySelector('.lb-luogo');
     var introTit = document.getElementById('intro-tit');
     var introTxt = document.getElementById('intro-txt');
     var agg = document.getElementById('aggiornamento');
@@ -1148,6 +1260,7 @@
       lbDesc.textContent = des;
       lbLuogoTit.textContent = scegli(TITOLO_LUOGO, TITOLO_LUOGO_EN);
       lbLuogoTxt.textContent = scegli(TESTO_LUNGO, TESTO_LUNGO_EN);
+      lbLuogo.style.display = f.senza_luogo ? 'none' : '';
     }
     function apri(n, daChi) {
       apritore = daChi || null;
@@ -1197,6 +1310,11 @@
       agg.textContent = data(AGGIORNATO, 'long');
       introTit.textContent = scegli(TITOLO_LUOGO, TITOLO_LUOGO_EN);
       introTxt.textContent = scegli(TESTO_BREVE, TESTO_BREVE_EN);
+
+      VIDEO.forEach(function (v, i) {
+        var c = document.getElementById('video-tit-' + (i + 1));
+        if (c) c.textContent = campo(v, 'titolo');
+      });
 
       disegnaGalleria();
       disegnaDiario();
