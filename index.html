@@ -132,7 +132,15 @@
     border: none;
   }
 
-  .video-item { margin-bottom: 60px; }
+  /* video: miniature in riga; il video grande si apre in una finestra */
+  #video-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 60px;
+  }
+  .video-item { margin: 0; }
   .video-tit {
     text-align: center;
     font-family: 'Cinzel', serif;
@@ -141,7 +149,7 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: #9E7B38;
-    margin-top: 14px;
+    margin-top: 10px;
   }
   .video-tit:empty { display: none; }
 
@@ -557,6 +565,31 @@
     .lb-fig img { max-height: 55vh; }
   }
 
+  /* sigillo play più piccolo dentro le miniature */
+  .video-item .play-btn::before { width: 86px; height: 86px; margin: -43px 0 0 -43px; }
+  .video-item .play-btn span { width: 58px; height: 58px; }
+  .video-item .play-btn span::before { width: 20px; height: 24px; margin-left: 4px; }
+
+  /* finestra del video grande */
+  .vm-wrap {
+    position: relative;
+    width: min(1000px, 100%, calc((100vh - 110px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: #111;
+    border: 1px solid rgba(223, 200, 142, 0.35);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(223, 200, 142, 0.12);
+  }
+  .vm-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+
+  /* data sopra ogni gruppo di foto */
+  .sessione-data {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6a6558;
+    margin-bottom: 8px;
+  }
+
   /* ===== CONTATTI ===== */
   .contatti {
     text-align: center;
@@ -768,11 +801,7 @@
 
   <p class="section-title" data-i18n="mondo_titolo">Il mondo</p>
   <p class="gallery-sub"><span data-i18n="lavori">Lavori in corso</span> · <span data-i18n="ultimo_agg">ultimo aggiornamento</span>: <span id="aggiornamento"></span></p>
-  <div class="gallery-intro">
-    <p class="intro-tit" id="intro-tit"></p>
-    <p class="intro-txt" id="intro-txt"></p>
-  </div>
-  <div class="gallery" id="galleria"></div>
+  <div id="galleria"></div>
 
   <p class="section-title" data-i18n="diario_titolo">Diario di sviluppo</p>
   <ol class="diario" id="diario"></ol>
@@ -794,6 +823,12 @@
     <p>taen.games</p>
   </div>
 
+</div>
+
+<!-- Finestra del video -->
+<div class="lightbox" id="video-modal" role="dialog" aria-modal="true" aria-label="Video">
+  <button class="lb-btn lb-chiudi" id="vm-chiudi" aria-label="Chiudi">&times;</button>
+  <div class="vm-wrap" id="vm-wrap"></div>
 </div>
 
 <!-- Finestra con la foto ingrandita -->
@@ -833,11 +868,27 @@
   var TESTO_LUNGO = "La capanna del Pescatore sorge sul lago a nord-est del villaggio di Ta'en. Qui ho rielaborato, con un pizzico di fantasia, un antico sistema di pesca nativo realmente esistito, ispirato ad alcune culture orientali diffuse e antiche.";
   var TESTO_LUNGO_EN = "The Fisherman's hut stands on the lake north-east of the village of Ta'en. Here I reworked, with a touch of imagination, an ancient native fishing system that really existed, inspired by some ancient and widespread Eastern cultures.";
 
+  /* Gruppi di foto: le foto si raggruppano da sole per data (la più recente in alto).
+     Per ogni data puoi scrivere un titolo e un breve testo (facoltativi, IT e EN). */
+  var SESSIONI = [
+    {
+      data: '2026-12-18',
+      titolo: "L'eroe", titolo_en: "The hero",
+      testo: "Il personaggio ripreso dal video «Eroe e Texture»: il vestito bianco con decori dorati, ancora in lavorazione.",
+      testo_en: "The character from the video “Hero and Texture”: the white outfit with golden decorations, still in progress."
+    },
+    {
+      data: '2026-11-15',
+      titolo: TITOLO_LUOGO, titolo_en: TITOLO_LUOGO_EN,
+      testo: TESTO_BREVE, testo_en: TESTO_BREVE_EN
+    }
+  ];
+
   /* Video: l'ordine qui è l'ordine in pagina. Per aggiungerne uno basta una riga nuova.
      titolo e titolo_en sono facoltativi: se vuoti non compare nessuna scritta sotto il video. */
   var VIDEO = [
-    { url: 'https://peertube.uno/w/f33ESe1NpJXN7fft5hr1mS', titolo: '', titolo_en: '' },
-    { url: 'https://peertube.uno/w/hAhRX1ML9RGQgVaSBXuV3s', titolo: '', titolo_en: '' },
+    { url: 'https://peertube.uno/w/f33ESe1NpJXN7fft5hr1mS', titolo: 'FullMotion', titolo_en: 'FullMotion' },
+    { url: 'https://peertube.uno/w/hAhRX1ML9RGQgVaSBXuV3s', titolo: 'Villaggio Preview', titolo_en: 'Village Preview' },
     { url: 'https://peertube.uno/w/iP1YMZbsunGVUtP2VvJRys', titolo: 'Eroe e Texture', titolo_en: 'Hero and Texture' }
   ];
 
@@ -967,6 +1018,11 @@
   var DIARIO = [
     {
       data: '2026-12-18',
+      testo: "Le foto sono ora raggruppate per giorno di pubblicazione e i video sono diventati miniature che si aprono in una finestra.",
+      testo_en: "Photos are now grouped by publication day and the videos are now thumbnails that open in a window."
+    },
+    {
+      data: '2026-12-18',
       testo: "Aggiunto un nuovo video, «Eroe e Texture», e sei immagini del personaggio, ancora in lavorazione.",
       testo_en: "Added a new video, “Hero and Texture”, and six images of the character, still in progress."
     },
@@ -1026,28 +1082,40 @@
     });
   }
 
-  function chiudi(id) {
-    var box = document.getElementById(id);
-    var f = box.querySelector('iframe');
-    if (f) {
-      box.innerHTML = '';
-      box.appendChild(creaPlay(id));
-    }
-  }
-
+  /* il video si apre in una finestra grande; si chiude con la X, con Esc o cliccando fuori */
+  var ultimoPlay = null;
   function apriVideo(id, url) {
     if (window.fulmine) window.fulmine();   /* un fulmine quando premi play */
-    /* si apre un solo video alla volta: gli altri tornano al pulsante play */
-    for (var i = 1; i <= VIDEO.length; i++) {
-      if ('box' + i !== id) chiudi('box' + i);
-    }
-    var box = document.getElementById(id);
-    box.innerHTML = '';
+    var m = document.getElementById('video-modal');
+    var w = document.getElementById('vm-wrap');
+    w.innerHTML = '';
     var f = document.createElement('iframe');
     f.src = url;
     f.setAttribute('allowfullscreen', '');
-    box.appendChild(f);
+    w.appendChild(f);
+    var box = document.getElementById(id);
+    ultimoPlay = box ? box.querySelector('.play-btn') : null;
+    m.classList.add('aperta');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('vm-chiudi').focus();
   }
+
+  function chiudi(id) {
+    var m = document.getElementById('video-modal');
+    if (!m.classList.contains('aperta')) return;
+    m.classList.remove('aperta');
+    document.getElementById('vm-wrap').innerHTML = '';   /* ferma il video */
+    document.body.style.overflow = '';
+    if (ultimoPlay && ultimoPlay.focus) ultimoPlay.focus();
+  }
+
+  document.getElementById('vm-chiudi').addEventListener('click', chiudi);
+  document.getElementById('video-modal').addEventListener('click', function (e) {
+    if (e.target === this) chiudi();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') chiudi();
+  });
 
   costruisciVideo();
 
@@ -1132,8 +1200,6 @@
     var lbLuogoTit = document.getElementById('lb-luogo-tit');
     var lbLuogoTxt = document.getElementById('lb-luogo-txt');
     var lbLuogo = document.querySelector('.lb-luogo');
-    var introTit = document.getElementById('intro-tit');
-    var introTxt = document.getElementById('intro-txt');
     var agg = document.getElementById('aggiornamento');
     var mail = document.getElementById('mail');
     var avvisami = document.getElementById('avvisami');
@@ -1166,43 +1232,72 @@
     function etichetta(stato) { return stato === 'finito' ? ui('stato_fin') : ui('stato_lav'); }
 
     /* elenco delle sole foto presenti, per scorrere avanti e indietro */
-    var piene = [];
-    FOTO.forEach(function (f, i) { if (f.file) piene.push(i); });
+    /* ordine di visualizzazione: per data, la più recente in alto (a parità di data resta l'ordine scritto) */
+    var ordine = FOTO.map(function (f, i) { return i; }).sort(function (a, b) {
+      var da = FOTO[a].data || '', db = FOTO[b].data || '';
+      return da < db ? 1 : (da > db ? -1 : a - b);
+    });
+    var piene = ordine.filter(function (i) { return FOTO[i].file; });
 
-    /* ----- galleria ----- */
+    /* ----- galleria: un gruppo per ogni data ----- */
+    function sessioneDi(d) {
+      for (var k = 0; k < SESSIONI.length; k++) if (SESSIONI[k].data === d) return SESSIONI[k];
+      return null;
+    }
+
+    function creaCard(f, i) {
+      var c, thumb, info;
+      if (f.file) {
+        var tit = campo(f, 'titolo');
+        var des = campo(f, 'descrizione');
+        c = el('button', 'card');
+        c.type = 'button';
+        c.setAttribute('aria-label', ui('ingrandisci') + ': ' + tit);
+        thumb = el('span', 'thumb');
+        var img = document.createElement('img');
+        img.src = f.file;
+        img.alt = (tit ? tit + '. ' : '') + des;
+        img.loading = 'lazy';
+        thumb.appendChild(img);
+        info = el('span', 'info');
+        info.appendChild(el('span', 'badge ' + (f.stato === 'finito' ? 'finito' : ''), etichetta(f.stato)));
+        if (f.data) info.appendChild(el('span', 'data', data(f.data, 'short')));
+        if (tit) info.appendChild(el('span', 'tit', tit));
+        if (des) info.appendChild(el('span', 'desc', des));
+        c.appendChild(thumb);
+        c.appendChild(info);
+        c.addEventListener('click', function () { apri(piene.indexOf(i), c); });
+      } else {
+        c = el('div', 'card vuoto');
+        thumb = el('span', 'thumb');
+        info = el('span', 'info');
+        info.appendChild(el('span', 'badge prossimamente', ui('prossimamente')));
+        c.appendChild(thumb);
+        c.appendChild(info);
+      }
+      return c;
+    }
+
     function disegnaGalleria() {
       galleria.innerHTML = '';
-      FOTO.forEach(function (f, i) {
-        var c, thumb, info;
-        if (f.file) {
-          var tit = campo(f, 'titolo');
-          var des = campo(f, 'descrizione');
-          c = el('button', 'card');
-          c.type = 'button';
-          c.setAttribute('aria-label', ui('ingrandisci') + ': ' + tit);
-          thumb = el('span', 'thumb');
-          var img = document.createElement('img');
-          img.src = f.file;
-          img.alt = (tit ? tit + '. ' : '') + des;
-          img.loading = 'lazy';
-          thumb.appendChild(img);
-          info = el('span', 'info');
-          info.appendChild(el('span', 'badge ' + (f.stato === 'finito' ? 'finito' : ''), etichetta(f.stato)));
-          if (f.data) info.appendChild(el('span', 'data', data(f.data, 'short')));
-          if (tit) info.appendChild(el('span', 'tit', tit));
-          if (des) info.appendChild(el('span', 'desc', des));
-          c.appendChild(thumb);
-          c.appendChild(info);
-          c.addEventListener('click', function () { apri(piene.indexOf(i), c); });
-        } else {
-          c = el('div', 'card vuoto');
-          thumb = el('span', 'thumb');
-          info = el('span', 'info');
-          info.appendChild(el('span', 'badge prossimamente', ui('prossimamente')));
-          c.appendChild(thumb);
-          c.appendChild(info);
+      var griglia = null, ultima = null;
+      ordine.forEach(function (i) {
+        var f = FOTO[i];
+        var d = f.data || '';
+        if (griglia === null || d !== ultima) {
+          ultima = d;
+          var s = sessioneDi(d);
+          if (d || s) {
+            var intro = el('div', 'gallery-intro');
+            if (d) intro.appendChild(el('p', 'sessione-data', data(d, 'long')));
+            if (s && campo(s, 'titolo')) intro.appendChild(el('p', 'intro-tit', campo(s, 'titolo')));
+            if (s && campo(s, 'testo')) intro.appendChild(el('p', 'intro-txt', campo(s, 'testo')));
+            galleria.appendChild(intro);
+          }
+          griglia = el('div', 'gallery');
+          galleria.appendChild(griglia);
         }
-        galleria.appendChild(c);
+        griglia.appendChild(creaCard(f, i));
       });
     }
 
@@ -1308,12 +1403,10 @@
         els[i].textContent = ui(els[i].getAttribute('data-i18n'));
       }
       agg.textContent = data(AGGIORNATO, 'long');
-      introTit.textContent = scegli(TITOLO_LUOGO, TITOLO_LUOGO_EN);
-      introTxt.textContent = scegli(TESTO_BREVE, TESTO_BREVE_EN);
 
       VIDEO.forEach(function (v, i) {
         var c = document.getElementById('video-tit-' + (i + 1));
-        if (c) c.textContent = campo(v, 'titolo');
+        if (c) c.textContent = campo(v, 'titolo') || ('Video ' + (i + 1));
       });
 
       disegnaGalleria();
