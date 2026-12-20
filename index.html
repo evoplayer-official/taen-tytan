@@ -919,12 +919,21 @@
 
   /* Gruppi di foto: le foto si raggruppano da sole per data (la più recente in alto).
      Per ogni data puoi scrivere un titolo e un breve testo (facoltativi, IT e EN).
+     gruppo: nome breve (facoltativo) che distingue due gruppi con la stessa data; va scritto uguale
+     anche sulle foto del gruppo (campo gruppo in FOTO). Le foto dello stesso gruppo vanno scritte di seguito;
+     a parità di data, il gruppo scritto per primo in FOTO sta in alto.
      video: il video del gruppo (1 = primo in VIDEO, ecc.; più video: video: [1, 2]). Il video compare
      dentro il suo gruppo, sopra le foto. In pagina resta aperto solo il gruppo più recente (con il suo video);
      gli altri si aprono con un clic. I video non assegnati a nessun gruppo vanno nel gruppo più vecchio. */
   var SESSIONI = [
     {
-      data: '2026-12-20', video: 4,
+      data: '2026-12-20', gruppo: 'kombat', video: 5,
+      titolo: "Kombat", titolo_en: "Kombat",
+      testo: "I fotogrammi dal video «Kombat»: le due parate special, il totem e l'albero delle abilità.",
+      testo_en: "Frames from the video “Kombat”: the two specials, the totem and the skill tree."
+    },
+    {
+      data: '2026-12-20', gruppo: 'mulino', video: 4,
       titolo: "Il Mulino", titolo_en: "The Mill",
       testo: "I fotogrammi dal video «Il Mulino»: la cascata, i meccanismi dell'acqua, il nuoto nel lago e la casa del mugnaio, ancora in lavorazione.",
       testo_en: "Frames from the video “The Mill”: the waterfall, the water mechanisms, swimming in the lake and the miller's house, still in progress."
@@ -948,7 +957,8 @@
     { url: 'https://peertube.uno/w/f33ESe1NpJXN7fft5hr1mS', titolo: 'FullMotion', titolo_en: 'FullMotion' },
     { url: 'https://peertube.uno/w/hAhRX1ML9RGQgVaSBXuV3s', titolo: 'Villaggio Preview', titolo_en: 'Village Preview' },
     { url: 'https://peertube.uno/w/iP1YMZbsunGVUtP2VvJRys', titolo: 'Eroe e Texture', titolo_en: 'Hero and Texture' },
-    { url: 'https://peertube.uno/w/ene3xcsKSYzEK93y9kpULj', titolo: 'Il Mulino', titolo_en: 'The Mill' }
+    { url: 'https://peertube.uno/w/ene3xcsKSYzEK93y9kpULj', titolo: 'Il Mulino', titolo_en: 'The Mill' },
+    { url: 'https://peertube.uno/w/95GXAvXi4YnDqABsn7rdNF', titolo: 'Kombat', titolo_en: 'Kombat' }
   ];
 
   /* Foto: file, titolo, descrizione, data, stato ('lavorazione' oppure 'finito').
@@ -956,12 +966,142 @@
      senza_luogo: true = nell'ingrandimento non compare il testo generale sul villaggio/lago. */
   var FOTO = [
     {
+      file: 'foto-23.webp',
+      titolo: "Parata special 1: la carica",
+      titolo_en: "Special 1: the charge",
+      descrizione: "L'anello di luce compare attorno al personaggio e le scariche elettriche salgono dai suoi piedi, tra i nemici.",
+      descrizione_en: "The ring of light appears around the character and electric discharges rise from the feet, among the enemies.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-24.webp',
+      titolo: "Parata special 1: l'energia sale",
+      titolo_en: "Special 1: the energy builds",
+      descrizione: "Le scariche si fanno più fitte attorno al personaggio, un attimo prima dell'esplosione.",
+      descrizione_en: "The discharges grow denser around the character, just before the explosion.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-25.webp',
+      titolo: "Parata special 1: l'esplosione",
+      titolo_en: "Special 1: the explosion",
+      descrizione: "La carica esplode in una tempesta di fulmini che investe i nemici vicini.",
+      descrizione_en: "The charge bursts into a storm of lightning that hits the nearby enemies.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-26.webp',
+      titolo: "Parata special 1: i pugni",
+      titolo_en: "Special 1: the punches",
+      descrizione: "Il personaggio spalanca le braccia e spara i pugni a destra e a sinistra.",
+      descrizione_en: "The character spreads the arms and fires punches to the right and to the left.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-27.webp',
+      titolo: "Parata special 2: la carica",
+      titolo_en: "Special 2: the charge",
+      descrizione: "L'anello di luce compare alle spalle del personaggio mentre l'energia si raccoglie ai suoi piedi.",
+      descrizione_en: "The ring of light appears behind the character while the energy gathers at the feet.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-28.webp',
+      titolo: "Parata special 2: la carica piena",
+      titolo_en: "Special 2: the full charge",
+      descrizione: "L'energia avvolge il personaggio con scariche di luce, pronta a scatenarsi.",
+      descrizione_en: "The energy wraps around the character with discharges of light, ready to be released.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-29.webp',
+      titolo: "Parata special 2: l'esplosione",
+      titolo_en: "Special 2: the explosion",
+      descrizione: "L'energia si scarica a terra in un cerchio di fulmini, vista dall'alto.",
+      descrizione_en: "The energy discharges on the ground in a circle of lightning, seen from above.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-30.webp',
+      titolo: "Parata special 2: la ruota di calci",
+      titolo_en: "Special 2: the wheel of kicks",
+      descrizione: "Il personaggio gira su sé stesso con una ruota di calci che scaglia i nemici lontano.",
+      descrizione_en: "The character spins around with a wheel of kicks that throws the enemies away.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-31.webp',
+      titolo: "Il totem",
+      titolo_en: "The totem",
+      descrizione: "Il personaggio appoggia la mano sul totem di roccia.",
+      descrizione_en: "The character rests a hand on the rock totem.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-32.webp',
+      titolo: "Il totem si illumina",
+      titolo_en: "The totem lights up",
+      descrizione: "Il totem si accende di una luce azzurra, attraversata da scariche.",
+      descrizione_en: "The totem lights up with a blue glow, crossed by discharges.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-33.webp',
+      titolo: "L'albero delle abilità",
+      titolo_en: "The skill tree",
+      descrizione: "Quattro rami attorno al centro: Terra, Fuoco, Acqua e Aria, ciascuno con la sua rete di nodi.",
+      descrizione_en: "Four branches around the centre: Earth, Fire, Water and Air, each with its own network of nodes.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-34.webp',
+      titolo: "Il ramo della Terra",
+      titolo_en: "The Earth branch",
+      descrizione: "Lo zoom sul settore della Terra, con i nodi collegati tra loro e la scheda di un'abilità in basso a sinistra.",
+      descrizione_en: "A zoom on the Earth sector, with its linked nodes and an ability card at the bottom left.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-35.webp',
+      titolo: "Il combattimento",
+      titolo_en: "The fight",
+      descrizione: "Il personaggio affronta più avversari sul prato; in alto compare il nome della mossa, «Calcio: volante».",
+      descrizione_en: "The character faces several opponents on the meadow; at the top the name of the move appears, “Calcio: volante”.",
+      data: '2026-12-20', gruppo: 'kombat',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
       file: 'foto-13.webp',
       titolo: "Verso la cascata",
       titolo_en: "Towards the waterfall",
       descrizione: "Il personaggio avanza sul sentiero e, alzando lo sguardo, la cascata compare in alto oltre il muro di pietra.",
       descrizione_en: "The character walks along the path and, looking up, the waterfall appears high above the stone wall.",
-      data: '2026-12-20',
+      data: '2026-12-20', gruppo: 'mulino',
       stato: 'lavorazione',
       senza_luogo: true
     },
@@ -971,7 +1111,7 @@
       titolo_en: "The waterfall",
       descrizione: "La cascata in tutta la sua altezza, con il muro di pietra davanti e il personaggio ai suoi piedi.",
       descrizione_en: "The waterfall in all its height, with the stone wall in front and the character at its foot.",
-      data: '2026-12-20',
+      data: '2026-12-20', gruppo: 'mulino',
       stato: 'lavorazione',
       senza_luogo: true
     },
@@ -981,7 +1121,7 @@
       titolo_en: "The water mechanisms",
       descrizione: "Un congegno di legno fatto di pali e travi accanto a una vasca di pietra, con il lago alle spalle.",
       descrizione_en: "A wooden device made of posts and beams beside a stone basin, with the lake behind.",
-      data: '2026-12-20',
+      data: '2026-12-20', gruppo: 'mulino',
       stato: 'lavorazione',
       senza_luogo: true
     },
@@ -991,7 +1131,7 @@
       titolo_en: "The channel",
       descrizione: "Il canale di pietra che porta l'acqua e, accanto, una piccola vasca di legno su un sostegno.",
       descrizione_en: "The stone channel that carries the water and, beside it, a small wooden basin on a stand.",
-      data: '2026-12-20',
+      data: '2026-12-20', gruppo: 'mulino',
       stato: 'lavorazione',
       senza_luogo: true
     },
@@ -1001,7 +1141,7 @@
       titolo_en: "Swimming",
       descrizione: "Il personaggio nel lago, con il canale e il mulino sullo sfondo.",
       descrizione_en: "The character in the lake, with the channel and the mill in the background.",
-      data: '2026-12-20',
+      data: '2026-12-20', gruppo: 'mulino',
       stato: 'lavorazione',
       senza_luogo: true
     },
@@ -1011,7 +1151,7 @@
       titolo_en: "On the lake",
       descrizione: "Il nuoto sul lago, con il sole che si riflette sull'acqua.",
       descrizione_en: "Swimming on the lake, with the sun reflecting on the water.",
-      data: '2026-12-20',
+      data: '2026-12-20', gruppo: 'mulino',
       stato: 'lavorazione',
       senza_luogo: true
     },
@@ -1021,7 +1161,7 @@
       titolo_en: "Beneath the surface",
       descrizione: "Il personaggio sul fondo del lago, con le ombre che cadono sulla sabbia.",
       descrizione_en: "The character on the lake bed, with shadows falling on the sand.",
-      data: '2026-12-20',
+      data: '2026-12-20', gruppo: 'mulino',
       stato: 'lavorazione',
       senza_luogo: true
     },
@@ -1031,7 +1171,7 @@
       titolo_en: "In the depths",
       descrizione: "Ancora sott'acqua, nella luce più fredda del fondale.",
       descrizione_en: "Still underwater, in the colder light of the lake bed.",
-      data: '2026-12-20',
+      data: '2026-12-20', gruppo: 'mulino',
       stato: 'lavorazione',
       senza_luogo: true
     },
@@ -1041,7 +1181,7 @@
       titolo_en: "Inside the house",
       descrizione: "La casa del mugnaio vista dall'interno: un letto rosso, un braciere appeso e un tavolo.",
       descrizione_en: "The miller's house seen from the inside: a red bed, a hanging brazier and a table.",
-      data: '2026-12-20',
+      data: '2026-12-20', gruppo: 'mulino',
       stato: 'lavorazione',
       senza_luogo: true
     },
@@ -1051,7 +1191,7 @@
       titolo_en: "The shelf",
       descrizione: "Una mensola con i vasi, una cassapanca e un tavolo di legno.",
       descrizione_en: "A shelf with jars, a chest and a wooden table.",
-      data: '2026-12-20',
+      data: '2026-12-20', gruppo: 'mulino',
       stato: 'lavorazione',
       senza_luogo: true
     },
@@ -1175,6 +1315,11 @@
      Se ci sono più voci di DIARIO_VISIBILI, compare "Mostra tutto". */
   var DIARIO_VISIBILI = 5;
   var DIARIO = [
+    {
+      data: '2026-12-20',
+      testo: "Aggiunto il video «Kombat», con il totem, l'albero delle abilità e le due parate special, e tredici immagini, ancora in lavorazione.",
+      testo_en: "Added the video “Kombat”, with the totem, the skill tree and the two specials, and thirteen images, still in progress."
+    },
     {
       data: '2026-12-20',
       testo: "Aggiunto il video «Il Mulino», con la cascata, le acque del mulino, il nuoto nel lago e la casa del mugnaio, e dieci immagini, ancora in lavorazione.",
@@ -1392,8 +1537,11 @@
     var piene = ordine.filter(function (i) { return FOTO[i].file; });
 
     /* ----- galleria: un gruppo per ogni data ----- */
-    function sessioneDi(d) {
-      for (var k = 0; k < SESSIONI.length; k++) if (SESSIONI[k].data === d) return SESSIONI[k];
+    /* un gruppo è identificato dal campo gruppo (se c'è), altrimenti dalla data:
+       così due pubblicazioni dello stesso giorno restano due gruppi separati */
+    function chiave(o) { return o.gruppo || o.data || ''; }
+    function sessioneDi(k) {
+      for (var j = 0; j < SESSIONI.length; j++) if (chiave(SESSIONI[j]) === k) return SESSIONI[j];
       return null;
     }
 
@@ -1454,20 +1602,20 @@
     /* quali gruppi sono aperti (solo in memoria della pagina, nulla viene salvato):
        all'inizio è aperto solo il più recente */
     var aperte = {};
-    if (ordine.length) aperte[FOTO[ordine[0]].data || ''] = true;
+    if (ordine.length) aperte[chiave(FOTO[ordine[0]])] = true;
 
     function disegnaGalleria() {
       galleria.innerHTML = '';
       var gruppi = [];
       ordine.forEach(function (i) {
-        var d = FOTO[i].data || '';
+        var k = chiave(FOTO[i]);
         var g = gruppi.length ? gruppi[gruppi.length - 1] : null;
-        if (!g || g.data !== d) { g = { data: d, indici: [] }; gruppi.push(g); }
+        if (!g || g.chiave !== k) { g = { chiave: k, data: FOTO[i].data || '', indici: [] }; gruppi.push(g); }
         g.indici.push(i);
       });
 
       gruppi.forEach(function (g, n) {
-        var s = sessioneDi(g.data);
+        var s = sessioneDi(g.chiave);
         var id = 'sessione-' + n;
         var nFoto = g.indici.filter(function (i) { return FOTO[i].file; }).length;
 
@@ -1507,10 +1655,10 @@
           az.textContent = (aperto ? ui('sess_chiudi') : ui('sess_apri')) +
             (nFoto ? '  \u00B7  ' + nFoto + ' ' + ui('foto_n') : '');
         }
-        imposta(!!aperte[g.data]);
+        imposta(!!aperte[g.chiave]);
         btn.addEventListener('click', function () {
-          aperte[g.data] = !aperte[g.data];
-          imposta(aperte[g.data]);
+          aperte[g.chiave] = !aperte[g.chiave];
+          imposta(aperte[g.chiave]);
         });
 
         sez.appendChild(btn);
