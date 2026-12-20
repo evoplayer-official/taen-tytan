@@ -857,7 +857,7 @@
      Le date si scrivono nel formato  AAAA-MM-GG  (es. 2026-11-15):
      la pagina le mostra da sola nella lingua giusta.
      ===================================================================== */
-  var AGGIORNATO = '2026-12-18';
+  var AGGIORNATO = '2026-12-20';
 
   /* Descrizione generale: vale per tutte le foto.
      BREVE = sopra la griglia; LUNGO = nella foto ingrandita. */
@@ -871,6 +871,12 @@
   /* Gruppi di foto: le foto si raggruppano da sole per data (la più recente in alto).
      Per ogni data puoi scrivere un titolo e un breve testo (facoltativi, IT e EN). */
   var SESSIONI = [
+    {
+      data: '2026-12-20',
+      titolo: "Il Mulino", titolo_en: "The Mill",
+      testo: "I fotogrammi dal video «Il Mulino»: la cascata, i meccanismi dell'acqua, il nuoto nel lago e la casa del mugnaio, ancora in lavorazione.",
+      testo_en: "Frames from the video “The Mill”: the waterfall, the water mechanisms, swimming in the lake and the miller's house, still in progress."
+    },
     {
       data: '2026-12-18',
       titolo: "L'eroe", titolo_en: "The hero",
@@ -889,13 +895,114 @@
   var VIDEO = [
     { url: 'https://peertube.uno/w/f33ESe1NpJXN7fft5hr1mS', titolo: 'FullMotion', titolo_en: 'FullMotion' },
     { url: 'https://peertube.uno/w/hAhRX1ML9RGQgVaSBXuV3s', titolo: 'Villaggio Preview', titolo_en: 'Village Preview' },
-    { url: 'https://peertube.uno/w/iP1YMZbsunGVUtP2VvJRys', titolo: 'Eroe e Texture', titolo_en: 'Hero and Texture' }
+    { url: 'https://peertube.uno/w/iP1YMZbsunGVUtP2VvJRys', titolo: 'Eroe e Texture', titolo_en: 'Hero and Texture' },
+    { url: 'https://peertube.uno/w/ene3xcsKSYzEK93y9kpULj', titolo: 'Il Mulino', titolo_en: 'The Mill' }
   ];
 
   /* Foto: file, titolo, descrizione, data, stato ('lavorazione' oppure 'finito').
      file vuoto ('') = riquadro libero ("Prossimamente").
      senza_luogo: true = nell'ingrandimento non compare il testo generale sul villaggio/lago. */
   var FOTO = [
+    {
+      file: 'foto-13.webp',
+      titolo: "Verso la cascata",
+      titolo_en: "Towards the waterfall",
+      descrizione: "Il personaggio avanza sul sentiero e, alzando lo sguardo, la cascata compare in alto oltre il muro di pietra.",
+      descrizione_en: "The character walks along the path and, looking up, the waterfall appears high above the stone wall.",
+      data: '2026-12-20',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-14.webp',
+      titolo: "La cascata",
+      titolo_en: "The waterfall",
+      descrizione: "La cascata in tutta la sua altezza, con il muro di pietra davanti e il personaggio ai suoi piedi.",
+      descrizione_en: "The waterfall in all its height, with the stone wall in front and the character at its foot.",
+      data: '2026-12-20',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-15.webp',
+      titolo: "I meccanismi dell'acqua",
+      titolo_en: "The water mechanisms",
+      descrizione: "Un congegno di legno fatto di pali e travi accanto a una vasca di pietra, con il lago alle spalle.",
+      descrizione_en: "A wooden device made of posts and beams beside a stone basin, with the lake behind.",
+      data: '2026-12-20',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-16.webp',
+      titolo: "Il canale",
+      titolo_en: "The channel",
+      descrizione: "Il canale di pietra che porta l'acqua e, accanto, una piccola vasca di legno su un sostegno.",
+      descrizione_en: "The stone channel that carries the water and, beside it, a small wooden basin on a stand.",
+      data: '2026-12-20',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-17.webp',
+      titolo: "A nuoto",
+      titolo_en: "Swimming",
+      descrizione: "Il personaggio nel lago, con il canale e il mulino sullo sfondo.",
+      descrizione_en: "The character in the lake, with the channel and the mill in the background.",
+      data: '2026-12-20',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-18.webp',
+      titolo: "Sul lago",
+      titolo_en: "On the lake",
+      descrizione: "Il nuoto sul lago, con il sole che si riflette sull'acqua.",
+      descrizione_en: "Swimming on the lake, with the sun reflecting on the water.",
+      data: '2026-12-20',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-19.webp',
+      titolo: "Sotto la superficie",
+      titolo_en: "Beneath the surface",
+      descrizione: "Il personaggio sul fondo del lago, con le ombre che cadono sulla sabbia.",
+      descrizione_en: "The character on the lake bed, with shadows falling on the sand.",
+      data: '2026-12-20',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-20.webp',
+      titolo: "Nel profondo",
+      titolo_en: "In the depths",
+      descrizione: "Ancora sott'acqua, nella luce più fredda del fondale.",
+      descrizione_en: "Still underwater, in the colder light of the lake bed.",
+      data: '2026-12-20',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-21.webp',
+      titolo: "Dentro la casa",
+      titolo_en: "Inside the house",
+      descrizione: "La casa del mugnaio vista dall'interno: un letto rosso, un braciere appeso e un tavolo.",
+      descrizione_en: "The miller's house seen from the inside: a red bed, a hanging brazier and a table.",
+      data: '2026-12-20',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'foto-22.webp',
+      titolo: "La mensola",
+      titolo_en: "The shelf",
+      descrizione: "Una mensola con i vasi, una cassapanca e un tavolo di legno.",
+      descrizione_en: "A shelf with jars, a chest and a wooden table.",
+      data: '2026-12-20',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
     {
       file: 'foto-01.webp',
       titolo: "La capanna del Pescatore",
@@ -1016,6 +1123,11 @@
      Se ci sono più voci di DIARIO_VISIBILI, compare "Mostra tutto". */
   var DIARIO_VISIBILI = 5;
   var DIARIO = [
+    {
+      data: '2026-12-20',
+      testo: "Aggiunto il video «Il Mulino», con la cascata, le acque del mulino, il nuoto nel lago e la casa del mugnaio, e dieci immagini, ancora in lavorazione.",
+      testo_en: "Added the video “The Mill”, with the waterfall, the mill's waters, swimming in the lake and the miller's house, and ten images, still in progress."
+    },
     {
       data: '2026-12-18',
       testo: "Le foto sono ora raggruppate per giorno di pubblicazione e i video sono diventati miniature che si aprono in una finestra.",
