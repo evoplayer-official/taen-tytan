@@ -133,13 +133,14 @@
   }
 
   /* video: miniature in riga; il video grande si apre in una finestra */
-  #video-lista {
+  .video-lista {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
     align-items: start;
-    margin-bottom: 60px;
+    margin-bottom: 28px;
   }
+  .video-lista.uno { max-width: 640px; margin-left: auto; margin-right: auto; }
   .video-item { margin: 0; }
   .video-tit {
     text-align: center;
@@ -339,6 +340,56 @@
     gap: 14px;
     margin-bottom: 60px;
   }
+  #galleria { margin-bottom: 60px; }
+
+  /* ===== GRUPPI DI FOTO APRIBILI: si vede aperto solo l'ultimo ===== */
+  .sessione { margin-bottom: 6px; }
+  .sessione-toggle {
+    display: block;
+    width: 100%;
+    padding: 20px 8px 16px;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    border-top: 1px solid rgba(223, 200, 142, 0.16);
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  .sessione-toggle:hover { background: rgba(223, 200, 142, 0.04); }
+  .sessione-toggle:focus-visible { outline: 2px solid #F2E2B6; outline-offset: -4px; }
+  .sessione-toggle .sessione-data,
+  .sessione-toggle .sess-tit,
+  .sessione-toggle .sess-azione { display: block; }
+  .sessione-toggle .sessione-data { margin-bottom: 6px; }
+  .sess-tit {
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.14em;
+    color: #DFC88E;
+    margin-bottom: 8px;
+  }
+  .sess-azione {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8a8578;
+    transition: color 0.25s ease;
+  }
+  .sessione-toggle:hover .sess-azione { color: #DFC88E; }
+  .sess-azione::after {
+    content: "\25BE";
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+  }
+  .sessione.aperta .sess-azione::after { transform: rotate(180deg); }
+  .sessione-corpo { padding-top: 10px; }
+  .sessione-corpo[hidden] { display: none; }
+  .sessione .gallery { margin-bottom: 26px; }
+  .gallery-intro.senza-linea::before { display: none; }
 
   .card {
     display: block;
@@ -775,7 +826,7 @@
     .play-btn:hover span { animation: none; }
     .lightbox.aperta { animation: none; }
     .play-btn span, .play-btn span::before, .card, .card .thumb img, .mail-link,
-    .lingua, .link-btn, .btn-oro { transition: none; }
+    .lingua, .link-btn, .btn-oro, .sessione-toggle, .sess-azione, .sess-azione::after { transition: none; }
   }
 </style>
 </head>
@@ -796,8 +847,6 @@
   <p class="tagline" data-i18n="tagline">Un videogioco in costruzione</p>
 
   <p class="quote" data-i18n="quote">«La cosa più grande della tua vita non si lascia guardare intera, eppure ci stai dentro.»</p>
-
-  <div id="video-lista"></div>
 
   <p class="section-title" data-i18n="mondo_titolo">Il mondo</p>
   <p class="gallery-sub"><span data-i18n="lavori">Lavori in corso</span> · <span data-i18n="ultimo_agg">ultimo aggiornamento</span>: <span id="aggiornamento"></span></p>
@@ -869,28 +918,31 @@
   var TESTO_LUNGO_EN = "The Fisherman's hut stands on the lake north-east of the village of Ta'en. Here I reworked, with a touch of imagination, an ancient native fishing system that really existed, inspired by some ancient and widespread Eastern cultures.";
 
   /* Gruppi di foto: le foto si raggruppano da sole per data (la più recente in alto).
-     Per ogni data puoi scrivere un titolo e un breve testo (facoltativi, IT e EN). */
+     Per ogni data puoi scrivere un titolo e un breve testo (facoltativi, IT e EN).
+     video: il video del gruppo (1 = primo in VIDEO, ecc.; più video: video: [1, 2]). Il video compare
+     dentro il suo gruppo, sopra le foto. In pagina resta aperto solo il gruppo più recente (con il suo video);
+     gli altri si aprono con un clic. I video non assegnati a nessun gruppo vanno nel gruppo più vecchio. */
   var SESSIONI = [
     {
-      data: '2026-12-20',
+      data: '2026-12-20', video: 4,
       titolo: "Il Mulino", titolo_en: "The Mill",
       testo: "I fotogrammi dal video «Il Mulino»: la cascata, i meccanismi dell'acqua, il nuoto nel lago e la casa del mugnaio, ancora in lavorazione.",
       testo_en: "Frames from the video “The Mill”: the waterfall, the water mechanisms, swimming in the lake and the miller's house, still in progress."
     },
     {
-      data: '2026-12-18',
+      data: '2026-12-18', video: 3,
       titolo: "L'eroe", titolo_en: "The hero",
       testo: "Il personaggio ripreso dal video «Eroe e Texture»: il vestito bianco con decori dorati, ancora in lavorazione.",
       testo_en: "The character from the video “Hero and Texture”: the white outfit with golden decorations, still in progress."
     },
     {
-      data: '2026-11-15',
+      data: '2026-11-15', video: [1, 2],
       titolo: TITOLO_LUOGO, titolo_en: TITOLO_LUOGO_EN,
       testo: TESTO_BREVE, testo_en: TESTO_BREVE_EN
     }
   ];
 
-  /* Video: l'ordine qui è l'ordine in pagina. Per aggiungerne uno basta una riga nuova.
+  /* Video: ogni video compare nel gruppo di foto che lo indica (campo video in SESSIONI). Per aggiungerne uno basta una riga nuova.
      titolo e titolo_en sono facoltativi: se vuoti non compare nessuna scritta sotto il video. */
   var VIDEO = [
     { url: 'https://peertube.uno/w/f33ESe1NpJXN7fft5hr1mS', titolo: 'FullMotion', titolo_en: 'FullMotion' },
@@ -1176,24 +1228,6 @@
     return b;
   }
 
-  function costruisciVideo() {
-    var lista = document.getElementById('video-lista');
-    VIDEO.forEach(function (v, i) {
-      var item = document.createElement('div');
-      item.className = 'video-item';
-      var box = document.createElement('div');
-      box.className = 'video-wrap';
-      box.id = 'box' + (i + 1);
-      box.appendChild(creaPlay(box.id));
-      var cap = document.createElement('p');
-      cap.className = 'video-tit';
-      cap.id = 'video-tit-' + (i + 1);
-      item.appendChild(box);
-      item.appendChild(cap);
-      lista.appendChild(item);
-    });
-  }
-
   /* il video si apre in una finestra grande; si chiude con la X, con Esc o cliccando fuori */
   var ultimoPlay = null;
   function apriVideo(id, url) {
@@ -1228,8 +1262,6 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') chiudi();
   });
-
-  costruisciVideo();
 
   /* effetto torcia: la luce calda segue il mouse sul play */
   document.addEventListener('mousemove', function (e) {
@@ -1268,7 +1300,11 @@
         prec: "Foto precedente",
         succ: "Foto successiva",
         riproduci: "Riproduci il video",
-        foto_ingrandita: "Foto ingrandita"
+        foto_ingrandita: "Foto ingrandita",
+        sess_apri: "Apri",
+        sess_chiudi: "Chiudi",
+        foto_n: "foto",
+        guarda_video: "Guarda il video"
       },
       en: {
         tagline: "A video game under construction",
@@ -1294,7 +1330,11 @@
         prec: "Previous photo",
         succ: "Next photo",
         riproduci: "Play video",
-        foto_ingrandita: "Enlarged photo"
+        foto_ingrandita: "Enlarged photo",
+        sess_apri: "Open",
+        sess_chiudi: "Close",
+        foto_n: "photos",
+        guarda_video: "Watch the video"
       }
     };
 
@@ -1390,26 +1430,92 @@
       return c;
     }
 
+    /* video di un gruppo: quelli indicati in SESSIONI (video: 4 oppure video: [1, 2]);
+       i video non assegnati a nessun gruppo vanno nel gruppo più vecchio */
+    function idVideo(s, piuVecchio) {
+      var r = (s && s.video) ? [].concat(s.video) : [];
+      if (piuVecchio) {
+        var usati = [];
+        SESSIONI.forEach(function (x) { if (x.video) usati = usati.concat(x.video); });
+        for (var k = 1; k <= VIDEO.length; k++) if (usati.indexOf(k) < 0) r.push(k);
+      }
+      return r.filter(function (k) { return VIDEO[k - 1]; });
+    }
+    function creaVideo(k) {
+      var item = el('div', 'video-item');
+      var box = el('div', 'video-wrap');
+      box.id = 'box' + k;
+      box.appendChild(creaPlay(box.id));
+      item.appendChild(box);
+      item.appendChild(el('p', 'video-tit', campo(VIDEO[k - 1], 'titolo') || ('Video ' + k)));
+      return item;
+    }
+
+    /* quali gruppi sono aperti (solo in memoria della pagina, nulla viene salvato):
+       all'inizio è aperto solo il più recente */
+    var aperte = {};
+    if (ordine.length) aperte[FOTO[ordine[0]].data || ''] = true;
+
     function disegnaGalleria() {
       galleria.innerHTML = '';
-      var griglia = null, ultima = null;
+      var gruppi = [];
       ordine.forEach(function (i) {
-        var f = FOTO[i];
-        var d = f.data || '';
-        if (griglia === null || d !== ultima) {
-          ultima = d;
-          var s = sessioneDi(d);
-          if (d || s) {
-            var intro = el('div', 'gallery-intro');
-            if (d) intro.appendChild(el('p', 'sessione-data', data(d, 'long')));
-            if (s && campo(s, 'titolo')) intro.appendChild(el('p', 'intro-tit', campo(s, 'titolo')));
-            if (s && campo(s, 'testo')) intro.appendChild(el('p', 'intro-txt', campo(s, 'testo')));
-            galleria.appendChild(intro);
-          }
-          griglia = el('div', 'gallery');
-          galleria.appendChild(griglia);
+        var d = FOTO[i].data || '';
+        var g = gruppi.length ? gruppi[gruppi.length - 1] : null;
+        if (!g || g.data !== d) { g = { data: d, indici: [] }; gruppi.push(g); }
+        g.indici.push(i);
+      });
+
+      gruppi.forEach(function (g, n) {
+        var s = sessioneDi(g.data);
+        var id = 'sessione-' + n;
+        var nFoto = g.indici.filter(function (i) { return FOTO[i].file; }).length;
+
+        var sez = el('div', 'sessione');
+        var btn = el('button', 'sessione-toggle');
+        btn.type = 'button';
+        btn.setAttribute('aria-controls', id);
+        if (g.data) btn.appendChild(el('span', 'sessione-data', data(g.data, 'long')));
+        if (s && campo(s, 'titolo')) btn.appendChild(el('span', 'sess-tit', campo(s, 'titolo')));
+        var az = el('span', 'sess-azione');
+        btn.appendChild(az);
+
+        var corpo = el('div', 'sessione-corpo');
+        corpo.id = id;
+
+        if (s && campo(s, 'testo')) {
+          var intro = el('div', 'gallery-intro senza-linea');
+          intro.appendChild(el('p', 'intro-txt', campo(s, 'testo')));
+          corpo.appendChild(intro);
         }
-        griglia.appendChild(creaCard(f, i));
+
+        var vids = idVideo(s, n === gruppi.length - 1);
+        if (vids.length) {
+          var lv = el('div', 'video-lista' + (vids.length === 1 ? ' uno' : ''));
+          vids.forEach(function (k) { lv.appendChild(creaVideo(k)); });
+          corpo.appendChild(lv);
+        }
+
+        var griglia = el('div', 'gallery');
+        g.indici.forEach(function (i) { griglia.appendChild(creaCard(FOTO[i], i)); });
+        corpo.appendChild(griglia);
+
+        function imposta(aperto) {
+          corpo.hidden = !aperto;
+          btn.setAttribute('aria-expanded', aperto ? 'true' : 'false');
+          sez.classList.toggle('aperta', aperto);
+          az.textContent = (aperto ? ui('sess_chiudi') : ui('sess_apri')) +
+            (nFoto ? '  \u00B7  ' + nFoto + ' ' + ui('foto_n') : '');
+        }
+        imposta(!!aperte[g.data]);
+        btn.addEventListener('click', function () {
+          aperte[g.data] = !aperte[g.data];
+          imposta(aperte[g.data]);
+        });
+
+        sez.appendChild(btn);
+        sez.appendChild(corpo);
+        galleria.appendChild(sez);
       });
     }
 
@@ -1515,11 +1621,6 @@
         els[i].textContent = ui(els[i].getAttribute('data-i18n'));
       }
       agg.textContent = data(AGGIORNATO, 'long');
-
-      VIDEO.forEach(function (v, i) {
-        var c = document.getElementById('video-tit-' + (i + 1));
-        if (c) c.textContent = campo(v, 'titolo') || ('Video ' + (i + 1));
-      });
 
       disegnaGalleria();
       disegnaDiario();
