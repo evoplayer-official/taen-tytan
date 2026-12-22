@@ -665,6 +665,35 @@
     margin-bottom: 8px;
   }
 
+  /* ===== BERAN: nel buio dietro il titolo, 14 riquadri con la luce che gira ===== */
+  #beran-scena {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 960px;
+    overflow: hidden;            /* sul telefono Beran e' piu' largo dello schermo */
+    z-index: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  #beran {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max(min(100vw, 1300px), 720px);
+    aspect-ratio: 1500 / 950;
+    -webkit-mask-image: linear-gradient(#000 50%, transparent 92%);
+    mask-image: linear-gradient(#000 50%, transparent 92%);
+  }
+
+  /* spazio per lui: la frase comincia dove il buio lo riprende */
+  .container > .tagline { margin-bottom: clamp(330px, 34vw, 455px); text-shadow: 0 1px 6px #000; }
+  .container > .quote { text-shadow: 0 0 10px #1a1a1a, 0 0 4px #000; }
+  @media (max-width: 700px) {
+    #beran { top: 132px; }
+    .container > .tagline { margin-bottom: 305px; }
+  }
+
   /* ===== INGRESSO: nero, stella, ENTRA, video del logo, poi la pagina ===== */
   #ingresso {
     position: fixed;
@@ -949,6 +978,7 @@
   <button type="button" class="ing-salta" id="ing-salta" data-i18n="ing_sito">Vai al sito</button>
 </div>
 
+<div id="beran-scena" aria-hidden="true"><canvas id="beran"></canvas></div>
 <canvas id="tempesta" aria-hidden="true"></canvas>
 
 <div class="container">
@@ -1028,6 +1058,10 @@
   /* video dell'ingresso: grande per i computer, leggero per i telefoni */
   var VIDEO_LOGO = 'intro-logo.mp4';
   var VIDEO_LOGO_PICCOLO = 'intro-logo-piccolo.mp4';
+
+  /* Beran dietro il titolo: 14 riquadri (5 x 3), la luce passa da sinistra a destra */
+  var BERAN_LUCE = 'beran-luce.webp';
+  var BERAN_LUCE_PICCOLA = 'beran-luce-piccola.webp';
 
   /* Descrizione generale: vale per tutte le foto.
      BREVE = sopra la griglia; LUNGO = nella foto ingrandita. */
@@ -2008,6 +2042,58 @@
     entra.focus({ preventScroll: true });
   })();
 
+  /* ===== BERAN NEL BUIO ===== */
+  (function () {
+    var cv = document.getElementById('beran'), g = cv.getContext('2d');
+    var N = 14, COL = 5, FERMO = 0.30, FORTE = 0.80;
+    var img = new Image(), pronto = false, corre = 0, w = 0, h = 0;
+    var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.beranLuce = window.beranLampo = function () {};
+
+    /* q = posizione della luce (0 - 13, anche a meta' fra due riquadri), f = forza */
+    function disegna(q, f) {
+      g.globalCompositeOperation = 'source-over';
+      g.globalAlpha = 1;
+      g.fillStyle = '#000';
+      g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = 'lighter';
+      var a = Math.max(0, Math.min(N - 1, Math.floor(q))), k = q - a;
+      [[a, 1 - k], [Math.min(N - 1, a + 1), k]].forEach(function (c) {
+        g.globalAlpha = Math.max(0, Math.min(1, c[1] * f));
+        if (g.globalAlpha > 0.003) g.drawImage(img, (c[0] % COL) * w, Math.floor(c[0] / COL) * h, w, h, 0, 0, w, h);
+      });
+    }
+    function anima(durata, passo, fine) {
+      var questa = ++corre, t0 = performance.now();
+      (function giro(ora) {
+        if (questa !== corre) return;
+        var k = Math.min(1, Math.max(0, (ora - t0) / durata));
+        passo(k);
+        if (k < 1) requestAnimationFrame(giro); else if (!fine) anima(1200, function (j) { disegna(0, FERMO * j); }, true);
+      })(t0);
+    }
+    img.onload = function () {
+      w = cv.width = img.naturalWidth / COL;
+      h = cv.height = img.naturalHeight / 3;
+      pronto = true;
+      disegna(calmo ? 3 : 0, calmo ? 0.45 : FERMO);
+      if (calmo) return;
+      /* la luce lo attraversa piano, da un lato all'altro */
+      window.beranLuce = function () {
+        anima(5200, function (k) {
+          var dolce = k * k * (3 - 2 * k), su = Math.min(1, k / 0.18), giu = Math.min(1, (1 - k) / 0.22);
+          disegna(dolce * (N - 1), FERMO + (FORTE - FERMO) * su * giu - FERMO * (1 - giu));
+        });
+      };
+      /* un fulmine lontano: si vede per un attimo */
+      window.beranLampo = function () {
+        var q = Math.random() < 0.5 ? 2 + Math.random() * 2 : 10 + Math.random() * 2;
+        anima(520, function (k) { disegna(q, k < 0.12 ? 0.75 : k < 0.24 ? 0.25 : 0.65 * (1 - k)); });
+      };
+    };
+    img.src = window.innerWidth <= 700 ? BERAN_LUCE_PICCOLA : BERAN_LUCE;
+  })();
+
   /* ===== TEMPESTA ===== */
   (function () {
     var cv = document.getElementById('tempesta');
@@ -2254,8 +2340,8 @@
       inCorso = true;
       /* sul titolo il primo, poi uno ogni tre: l'effetto forte resta raro */
       var rami = (conta % 3 === 0 && titoloVisibile()) ? creaFulmineTitolo() : null;
-      if (rami) { conta++; accendiTitolo(rami.colpo); }
-      else { rami = creaFulmine(); if (conta % 3) conta++; }
+      if (rami) { conta++; accendiTitolo(rami.colpo); setTimeout(function () { window.beranLuce(); }, 2400); }
+      else { rami = creaFulmine(); if (conta % 3) conta++; window.beranLampo(); }
       var t0 = performance.now();
       var durata = sequenza[sequenza.length - 1][0];
 
