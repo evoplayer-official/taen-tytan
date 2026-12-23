@@ -812,7 +812,19 @@
     40%      { opacity: 0.8; transform: scale(1); }
   }
   .ing-entra:hover { color: #F2E2B6; text-shadow: 0 0 18px rgba(223, 200, 142, 0.6); }
-  .ing-entra:focus-visible { outline: 1px solid rgba(242, 226, 182, 0.7); outline-offset: 4px; }
+  /* (23/12, idea di Marco) al posto del rettangolo il tronco visto dall'alto: quasi nero, e la stessa luce del nome ne scopre gli anelli */
+  .ing-entra:focus { outline: none; }
+  .ing-entra:focus-visible > span:last-child { text-decoration: underline; text-underline-offset: 0.5em; text-decoration-thickness: 1px; }
+  .ing-legno { position: absolute; left: 50%; top: 50%; width: min(1180px, 96vw); aspect-ratio: 1800 / 1160; transform: translate(-50%, -50%); pointer-events: none; transition: opacity 0.9s ease; }
+  .ing-legno::before, .ing-legno::after { content: ''; position: absolute; inset: 0; background: url(legno.webp) center / 100% 100% no-repeat; }
+  .ing-legno::before { filter: brightness(0.21) saturate(0.9); }
+  .ing-legno::after { filter: brightness(0.88); -webkit-mask: linear-gradient(104deg, transparent 38%, #000 50%, transparent 62%) no-repeat 100% 0 / 320% 100%; mask: linear-gradient(104deg, transparent 38%, #000 50%, transparent 62%) no-repeat 100% 0 / 320% 100%; animation: scopri 7.2s linear infinite; }
+  .ing-entra > svg, .ing-entra > span:not(.ing-legno) { position: relative; z-index: 1; }
+  .ing-entra > span:last-child { text-shadow: 0 0 10px #000, 0 0 4px #000; }
+  .ing-nome { color: #0a0704; }
+  #ingresso.parte .ing-legno::after { animation: none; -webkit-mask: none; mask: none; }
+  @media (max-aspect-ratio: 4/5) { .ing-legno { width: min(98vw, 78vh); aspect-ratio: 1000 / 1160; } .ing-legno::before, .ing-legno::after { background-image: url(legno-piccolo.webp); } }
+  @media (prefers-reduced-motion: reduce) { .ing-legno::after { animation: none; -webkit-mask: none; mask: none; opacity: 0.35; } }
   #ingresso.parte .ing-entra { opacity: 0; pointer-events: none; }
   .ing-salta {
     position: absolute;
@@ -1032,6 +1044,7 @@
 <div id="ingresso" role="dialog" aria-modal="true" aria-label="PjIV Indie Game Studios">
   <video id="ing-video" playsinline preload="none"></video>
   <button type="button" class="ing-entra" id="ing-entra">
+    <span class="ing-legno" aria-hidden="true"></span>
     <svg viewBox="0 0 74 104" aria-hidden="true">
       <defs><linearGradient id="ing-oro" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#F2E2B6"/><stop offset="0.5" stop-color="#DFC88E"/><stop offset="1" stop-color="#9E7B38"/>
