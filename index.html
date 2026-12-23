@@ -677,7 +677,7 @@
   }
   #beran {
     position: absolute;
-    top: 0;
+    top: max(0px, 270px - 20.3vw);   /* finestre medie: scende, cosi' il sottotitolo non gli passa sugli occhi */
     left: 50%;
     transform: translateX(-50%);
     width: max(min(100vw, 1300px), 720px);
@@ -687,11 +687,31 @@
   }
 
   /* spazio per lui: la frase comincia dove il buio lo riprende */
-  .container > .tagline { margin-bottom: clamp(330px, 34vw, 455px); text-shadow: 0 1px 6px #000; }
+  .container > .tagline { margin-bottom: calc(clamp(330px, 34vw, 455px) + max(0px, 270px - 20.3vw) * 0.6); text-shadow: 0 1px 6px #000; }
   .container > .quote { text-shadow: 0 0 10px #1a1a1a, 0 0 4px #000; }
   @media (max-width: 700px) {
     #beran { top: 132px; }
     .container > .tagline { margin-bottom: 305px; }
+  }
+
+  /* ===== ULTIMA SCENA ===== */
+  #finale {
+    position: relative;
+    height: clamp(430px, min(56.25vw, 88vh), 860px);
+    margin-top: 40px;
+    overflow: hidden;            /* sul telefono la scena e' piu' larga dello schermo */
+    background: linear-gradient(#1a1a1a, #000 24%);
+  }
+  #finale video {
+    max-width: none;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100%;
+    width: auto;
+    pointer-events: none;
+    transform: translateX(-50%);
+    mix-blend-mode: screen;      /* il nero della scena si fonde con la pagina: nessun bordo */
   }
 
   /* ===== INGRESSO: nero, stella, ENTRA, video del logo, poi la pagina ===== */
@@ -1066,6 +1086,8 @@
   </div>
 
 </div>
+
+<div id="finale" aria-hidden="true"><video id="finale-video" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div>
 
 <!-- Finestra del video -->
 <div class="lightbox" id="video-modal" role="dialog" aria-modal="true" aria-label="Video">
@@ -2092,16 +2114,9 @@
   (function () {
     var cv = document.getElementById('beran'), g = cv.getContext('2d');
     var N = 14, COL = 5, FERMO = 0.14, OMBRA = 0.028;
-    /* la lama di luce: tempo, centro x e y, riquadro (da dove arriva la luce), inclinazione, larghezza e lunghezza */
-    var VIA = [
-      [0.00, 0.98, 0.30, 12.0, 0.50, 0.075, 0.42],
-      [0.20, 0.70, 0.46, 11.5, 0.50, 0.085, 0.42],
-      [0.38, 0.515, 0.33, 9.6, 0.30, 0.066, 0.25],
-      [0.62, 0.475, 0.30, 7.2, 0.18, 0.066, 0.23],
-      [0.78, 0.29, 0.46, 4.0, 0.30, 0.080, 0.30],
-      [0.90, 0.42, 0.66, 3.0, 0.45, 0.070, 0.32],
-      [1.00, 0.44, 0.80, 2.4, 0.45, 0.060, 0.30]
-    ];
+    /* (23/12, Marco) una sola luce, sfumata, inclinata, che gli cammina addosso di lato: da destra a sinistra, poi da sinistra a destra.
+       La foto cambia con lei (da dove arriva la luce), cosi' le ombre si spostano mentre passa */
+    var LARGA = 0.085, PENDE = 0.38, FORZA = 0.86, VISO = 0.485;
     var img = new Image(), pronto = false, corre = 0, w = 0, h = 0;
     var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.beranLuce = window.beranLampo = function () {};
@@ -2119,30 +2134,25 @@
         if (g.globalAlpha > 0.003) g.drawImage(img, (c[0] % COL) * w, Math.floor(c[0] / COL) * h, w, h, 0, 0, w, h);
       });
     }
-    /* fuori dalla lama resta quasi tutto nero */
-    function lama(v, buio) {
-      var o = Math.round(255 * buio);
+    /* x = dove sta la luce, 0 = bordo sinistro, 1 = bordo destro */
+    function daDove(x) { return Math.max(2.2, Math.min(12.2, 7.2 + (x - VISO) * 11)); }
+    function luce(x, f) {
+      var L = LARGA * 3 * w, s, i, k, c;
+      disegna(daDove(x), f);
       g.save();
       g.globalAlpha = 1;
       g.globalCompositeOperation = 'multiply';
-      g.translate(v[1] * w, v[2] * h);
-      g.rotate(v[4]);
-      g.scale(v[5] * w, v[6] * w);
-      var s = g.createRadialGradient(0, 0, 0, 0, 0, 1.7);
-      [[0, 1], [0.38, 1], [0.60, 0.42], [0.80, 0.12], [1, 0]].forEach(function (q) {
-        var k = Math.round(o + (255 - o) * q[1]);
-        s.addColorStop(q[0], 'rgb(' + k + ',' + k + ',' + k + ')');
-      });
+      g.translate(x * w, h * 0.42);
+      g.rotate(PENDE);
+      s = g.createLinearGradient(-L, 0, L, 0);
+      for (i = 0; i <= 24; i++) {                       /* campana: nessun bordo, solo luce che nasce e muore */
+        k = (i / 12 - 1) * 3;
+        c = Math.round(255 * (OMBRA + (1 - OMBRA) * Math.max(0, Math.exp(-k * k / 2) - 0.011)));
+        s.addColorStop(i / 24, 'rgb(' + c + ',' + c + ',' + c + ')');
+      }
       g.fillStyle = s;
-      g.fillRect(-60, -60, 120, 120);
+      g.fillRect(-3 * w, -3 * w, 6 * w, 6 * w);
       g.restore();
-    }
-    function lungoVia(k) {
-      var i = 1;
-      while (i < VIA.length - 1 && k > VIA[i][0]) i++;
-      var a = VIA[i - 1], b = VIA[i], p = Math.min(1, Math.max(0, (k - a[0]) / (b[0] - a[0])));
-      p = p * p * (3 - 2 * p);
-      return a.map(function (n, j) { return n + (b[j] - n) * p; });
     }
     function anima(durata, passo, fine) {
       var questa = ++corre, t0 = performance.now();
@@ -2157,26 +2167,61 @@
       w = cv.width = img.naturalWidth / COL;
       h = cv.height = img.naturalHeight / 3;
       pronto = true;
-      disegna(calmo ? VIA[3][3] : 0, calmo ? 0.8 : FERMO);
-      if (calmo) lama(VIA[3], OMBRA);
+      if (calmo) luce(VISO, 0.8); else disegna(0, FERMO);
       if (calmo) return;
-      /* la luce lo attraversa piano, da un lato all'altro */
+      /* da destra a sinistra, un attimo di buio, poi da sinistra a destra */
+      var passando = false, presentato = false;      /* (Marco) solo una volta, andata e ritorno: poi lo mostrano soltanto i lampi */
+      function passa(k, da) {
+        var x = da > 0 ? 1.18 - 1.36 * k : -0.18 + 1.36 * k;
+        luce(x, FORZA);
+        if (k < 0.12) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = FERMO * (1 - k / 0.12); g.drawImage(img, 0, 0, w, h, 0, 0, w, h); }
+      }
       window.beranLuce = function () {
-        anima(6000, function (k) {
-          var v = lungoVia(k), su = Math.min(1, k / 0.10) * Math.min(1, (1 - k) / 0.12);
-          disegna(v[3], 1);
-          lama(v, OMBRA);
-          if (su < 1) { g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1 - su; g.fillStyle = '#000'; g.fillRect(0, 0, w, h); }
-        });
+        if (presentato) return;
+        presentato = passando = true;
+        anima(6500, function (k) { passa(k, 1); });
+        setTimeout(function () { anima(6500, function (k) { passa(k, -1); }); }, 8700);
+        setTimeout(function () { passando = false; }, 16500);
       };
-      /* un fulmine lontano: per un attimo si vede un pezzo di lui, mai tutto */
-      window.beranProva = function (k) { corre++; var v = lungoVia(k); disegna(v[3], 1); lama(v, OMBRA); };
-      window.beranLampo = function () {
-        var v = VIA[[1, 3, 4][Math.floor(Math.random() * 3)]];
-        anima(520, function (k) { disegna(v[3], k < 0.12 ? 0.9 : k < 0.24 ? 0.3 : 0.8 * (1 - k)); lama(v, OMBRA); });
+      window.beranProva = function (k, da) { corre++; passa(k, da || 1); };
+      /* il lampo lo accende proprio dove passa il fulmine, da quel lato, e trema insieme a lui; lontano arriva piu' debole */
+      window.beranLampo = function (punti, forza, durata) {
+        if (passando) return;
+        var r = cv.getBoundingClientRect(), s = 0, n = 0;
+        punti.forEach(function (p) { if (p[1] > r.top + r.height * 0.10 && p[1] < r.top + r.height * 0.65) { s += p[0]; n++; } });
+        var x = ((n ? s / n : punti[punti.length - 1][0]) - r.left) / r.width, y = Math.max(0.13, Math.min(0.79, x));
+        var f = 1.25 / (1 + Math.abs(x - y) * 2.2);
+        window.beranDove = [x, y];
+        anima(durata, function (k) { luce(y, f * forza(k * durata)); });
       };
     };
     img.src = window.innerWidth <= 700 ? BERAN_LUCE_PICCOLA : BERAN_LUCE;
+  })();
+
+  /* ===== ULTIMA SCENA: cammina senza fine nel nero, i fulmini scoprono il Titano ===== */
+  (function () {
+    var box = document.getElementById('finale'), v = document.getElementById('finale-video'), vista = false;
+    var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    v.muted = true;
+    if (calmo || !window.IntersectionObserver) { v.poster = 'finale-poster.webp'; return; }
+    /* si scarica solo quando ci si avvicina */
+    var vicino = new IntersectionObserver(function (e) {
+      if (!e[e.length - 1].isIntersecting) return;
+      vicino.disconnect();
+      v.src = (box.clientWidth < box.clientHeight * 1.25) ? 'finale-piccolo.mp4' : 'finale.mp4';
+      v.preload = 'auto';
+      v.load();
+    }, { rootMargin: '1200px 0px' });
+    vicino.observe(box);
+    /* cammina finche' e' davanti agli occhi, a giro infinito; se esci si ferma, se torni riprende */
+    new IntersectionObserver(function (e) {
+      var r = e[e.length - 1].intersectionRatio;
+      if (r >= 0.35 && !vista) {
+        vista = true;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () { v.poster = 'finale-poster.webp'; });
+      } else if (r < 0.1 && vista) { vista = false; v.pause(); }
+    }, { threshold: [0, 0.1, 0.35] }).observe(box);
   })();
 
   /* ===== TEMPESTA ===== */
@@ -2425,8 +2470,12 @@
       inCorso = true;
       /* sul titolo il primo, poi uno ogni tre: l'effetto forte resta raro */
       var rami = (conta % 3 === 0 && titoloVisibile()) ? creaFulmineTitolo() : null;
-      if (rami) { conta++; accendiTitolo(rami.colpo); setTimeout(function () { window.beranLuce(); }, 2400); }
-      else { rami = creaFulmine(); if (conta % 3) conta++; window.beranLampo(); }
+      var alTitolo = !!rami, prima = alTitolo && !window.beranVisto;
+      if (alTitolo) { conta++; accendiTitolo(rami.colpo); }
+      else { rami = creaFulmine(); if (conta % 3) conta++; }
+      /* la prima volta la luce lo presenta; poi ogni fulmine lo mostra dove cade (dal titolo scende con la scarica piu' grossa) */
+      if (prima) { window.beranVisto = true; setTimeout(function () { window.beranLuce(); }, 2400); }
+      else window.beranLampo(rami[alTitolo ? 3 : 0].pts, intensita, sequenza[sequenza.length - 1][0]);
       var t0 = performance.now();
       var durata = sequenza[sequenza.length - 1][0];
 
