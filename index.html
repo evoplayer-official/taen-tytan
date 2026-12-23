@@ -146,6 +146,12 @@
     border-color: rgba(223, 200, 142, 0.5);
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(223, 200, 142, 0.12);
   }
+  .video-wrap.filmato { cursor: default; }
+  .video-wrap.filmato video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video-lista:not(.uno) .video-item:first-child:has(.filmato) { grid-column: 1 / -1; }
+  .sessione .card .desc { -webkit-line-clamp: 6; line-clamp: 6; }
+  @media (min-width: 700px) { .video-lista:not(.uno):has(.filmato) { grid-template-columns: 1fr 1fr; } }
+  .video-desc { margin: 6px auto 0; max-width: 62ch; text-align: center; color: #9a9484; line-height: 1.6; }
   .video-wrap iframe {
     position: absolute;
     top: 0; left: 0;
@@ -1134,7 +1140,7 @@
      Le date si scrivono nel formato  AAAA-MM-GG  (es. 2026-11-15):
      la pagina le mostra da sola nella lingua giusta.
      ===================================================================== */
-  var AGGIORNATO = '2026-12-20';
+  var AGGIORNATO = '2026-12-23';
 
   /* video dell'ingresso: grande per i computer, leggero per i telefoni */
   var VIDEO_LOGO = 'intro-logo.mp4';
@@ -1162,6 +1168,30 @@
      dentro il suo gruppo, sopra le foto. In pagina resta aperto solo il gruppo più recente (con il suo video);
      gli altri si aprono con un clic. I video non assegnati a nessun gruppo vanno nel gruppo più vecchio. */
   var SESSIONI = [
+    {
+      data: '2026-12-23', gruppo: 'acque', video: 6,
+      titolo: "Il volo sulle acque", titolo_en: "Flight over the waters",
+      testo: "L'acqua della valle è viva: scende dalla montagna, corre nei canali, muove i pestelli del mulino e risponde a ogni passo.",
+      testo_en: "The water of the valley is alive: it falls from the mountain, runs through the channels, moves the mill's pounders and answers every step."
+    },
+    {
+      data: '2026-12-23', gruppo: 'lotta', video: [7, 8, 9],
+      titolo: "Le sei ali", titolo_en: "The six wings",
+      testo: "Chi para nell'istante perfetto apre le ali. Le due contromosse sono rinnovate, i colpi hanno un impatto nuovo e i nemici si muovono e cadono in modo più umano.",
+      testo_en: "Those who parry at the perfect instant open the wings. Both counters have been renewed, blows have a new impact, and enemies move and fall in a more human way."
+    },
+    {
+      data: '2026-12-23', gruppo: 'case',
+      titolo: "Le tredici case", titolo_en: "The thirteen houses",
+      testo: "Tredici case, tredici famiglie, tredici mestieri. Ogni casa è costruita attorno a un tronco e arredata a mano, mobile per mobile, per chi ci vive. Clicca su una foto per vederla grande.",
+      testo_en: "Thirteen houses, thirteen families, thirteen trades. Each house is built around a trunk and furnished by hand, piece by piece, for the people who live there. Click a photo to see it larger."
+    },
+    {
+      data: '2026-12-23', gruppo: 'botteghe',
+      titolo: "La fucina, il mulino e il pescatore", titolo_en: "The forge, the mill and the fisherman",
+      testo: "I tre luoghi dove il villaggio lavora: il ferro, il grano e l'acqua.",
+      testo_en: "The three places where the village works: iron, grain and water."
+    },
     {
       data: '2026-12-20', gruppo: 'kombat', video: 5,
       titolo: "Kombat", titolo_en: "Kombat",
@@ -1194,13 +1224,597 @@
     { url: 'https://peertube.uno/w/hAhRX1ML9RGQgVaSBXuV3s', titolo: 'Villaggio Preview', titolo_en: 'Village Preview' },
     { url: 'https://peertube.uno/w/iP1YMZbsunGVUtP2VvJRys', titolo: 'Eroe e Texture', titolo_en: 'Hero and Texture' },
     { url: 'https://peertube.uno/w/ene3xcsKSYzEK93y9kpULj', titolo: 'Il Mulino', titolo_en: 'The Mill' },
-    { url: 'https://peertube.uno/w/95GXAvXi4YnDqABsn7rdNF', titolo: 'Kombat', titolo_en: 'Kombat' }
+    { url: 'https://peertube.uno/w/95GXAvXi4YnDqABsn7rdNF', titolo: 'Kombat', titolo_en: 'Kombat' },
+    { file: 'filmato-falco.mp4', poster: 'filmato-falco.webp', titolo: "Il volo del falco", titolo_en: "The falcon's flight", descrizione: "Dalla montagna giù per la cascata, poi lungo il canale fino al mulino. È tutto dentro il gioco.", descrizione_en: "From the mountain down the waterfall, then along the channel to the mill. All of it is inside the game." },
+    { file: 'filmato-ali-pugni.mp4', poster: 'filmato-ali-pugni.webp', titolo: "La parata dei pugni", titolo_en: "The fist counter", descrizione: "", descrizione_en: "" },
+    { file: 'filmato-ali-calci.mp4', poster: 'filmato-ali-calci.webp', titolo: "La parata dei calci", titolo_en: "The kicking counter", descrizione: "", descrizione_en: "" },
+    { file: 'filmato-calcio.mp4', poster: 'filmato-calcio.webp', titolo: "Il calcio in volo", titolo_en: "The flying kick", descrizione: "", descrizione_en: "" }
   ];
 
   /* Foto: file, titolo, descrizione, data, stato ('lavorazione' oppure 'finito').
      file vuoto ('') = riquadro libero ("Prossimamente").
      senza_luogo: true = nell'ingrandimento non compare il testo generale sul villaggio/lago. */
   var FOTO = [
+    {
+      file: 'acqua-cascata.webp',
+      titolo: "La cascata",
+      titolo_en: "The waterfall",
+      descrizione: "L'acqua cade dalla montagna nella vasca di pietra. Da qui partono i canali che danno da bere a tutta la valle.",
+      descrizione_en: "Water falls from the mountain into the stone basin. From here the channels set out to water the whole valley.",
+      data: '2026-12-23', gruppo: 'acque',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'acqua-canale.webp',
+      titolo: "Il canale del mulino",
+      titolo_en: "The mill channel",
+      descrizione: "Il canale corre fra due muri a secco e arriva al mulino. Accanto, la doccia di legno porta l'acqua ai pestelli.",
+      descrizione_en: "The channel runs between dry stone walls down to the mill. Beside it, the wooden flume carries water to the pounders.",
+      data: '2026-12-23', gruppo: 'acque',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'acqua-pestelli.webp',
+      titolo: "I pestelli",
+      titolo_en: "The pounders",
+      descrizione: "Il cucchiaio di legno si riempie, scende, si svuota: e la testa del pestello ricade nella conca. Fa tutto l'acqua.",
+      descrizione_en: "The wooden scoop fills, sinks and empties, and the pounder's head falls back into the mortar. The water does all the work.",
+      data: '2026-12-23', gruppo: 'acque',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'acqua-corsa.webp',
+      titolo: "La corsa nell'acqua",
+      titolo_en: "Running through water",
+      descrizione: "Ogni passo alza il suo spruzzo e lascia i suoi cerchi. L'acqua sente dove appoggia il piede.",
+      descrizione_en: "Every step raises its own splash and leaves its own ripples. The water feels where the foot lands.",
+      data: '2026-12-23', gruppo: 'acque',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'acqua-tonfo.webp',
+      titolo: "Il salto e il tonfo",
+      titolo_en: "The jump and the splash",
+      descrizione: "Atterra nell'acqua bassa e gli zampilli salgono tutt'intorno. La veste si bagna, poi si asciuga piano.",
+      descrizione_en: "He lands in shallow water and the spray rises all around him. His robe gets wet, then slowly dries.",
+      data: '2026-12-23', gruppo: 'acque',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'acqua-nuoto.webp',
+      titolo: "Il nuoto",
+      titolo_en: "Swimming",
+      descrizione: "Nel lago del villaggio, con la scia che si apre dietro e le mani che rompono l'acqua.",
+      descrizione_en: "In the village lake, his wake opening behind him and his hands breaking the surface.",
+      data: '2026-12-23', gruppo: 'acque',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'ali-aperte.webp',
+      titolo: "Le sei ali",
+      titolo_en: "The six wings",
+      descrizione: "Una parata perfetta e il tempo rallenta. Dietro di lui si aprono sei ali, e la luce sale da terra.",
+      descrizione_en: "A perfect parry and time slows down. Six wings open behind him, and light rises from the ground.",
+      data: '2026-12-23', gruppo: 'lotta',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'ali-colpo.webp',
+      titolo: "Il colpo",
+      titolo_en: "The strike",
+      descrizione: "Le ali gli entrano nel petto. Un attimo di silenzio, poi i due pugni si aprono insieme ai fulmini.",
+      descrizione_en: "The wings fold into his chest. A moment of silence, then both fists burst open along with the lightning.",
+      data: '2026-12-23', gruppo: 'lotta',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'ali-penne.webp',
+      titolo: "Le penne",
+      titolo_en: "The feathers",
+      descrizione: "Le ali esplodono in penne di luce, e il brigante si stacca da terra.",
+      descrizione_en: "The wings burst into feathers of light, and the bandit is lifted off the ground.",
+      data: '2026-12-23', gruppo: 'lotta',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'ali-calci.webp',
+      titolo: "La parata dei calci",
+      titolo_en: "The kicking counter",
+      descrizione: "La seconda contromossa: mani a terra, testa in giù, e le gambe girano in un cerchio di luce.",
+      descrizione_en: "The second counter: hands on the ground, upside down, and his legs spin in a circle of light.",
+      data: '2026-12-23', gruppo: 'lotta',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'nemici-impatto.webp',
+      titolo: "L'impatto",
+      titolo_en: "The impact",
+      descrizione: "I colpi semplici adesso si sentono: lampo, aria che si piega, polvere che si alza da terra.",
+      descrizione_en: "Even simple blows can now be felt: a flash, air that bends, dust rising from the ground.",
+      data: '2026-12-23', gruppo: 'lotta',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'nemici-volo.webp',
+      titolo: "I nemici",
+      titolo_en: "The enemies",
+      descrizione: "Più umani e più sciolti: il colpo arriva alla testa, poi alle spalle, poi ai fianchi, e ogni caduta è diversa.",
+      descrizione_en: "More human and looser: the blow reaches the head, then the shoulders, then the hips, and every fall is different.",
+      data: '2026-12-23', gruppo: 'lotta',
+      stato: 'lavorazione',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-falegname-1.webp',
+      titolo: "Il falegname: la stanza",
+      titolo_en: "The carpenter: the room",
+      descrizione: "Ogni casa cresce attorno a un tronco vivo. Qui la tavola è pronta e, dall'altra parte, il tornio a pertica aspetta il piede del falegname.",
+      descrizione_en: "Every house grows around a living trunk. Here the table is laid and, on the other side, the pole lathe awaits the carpenter's foot.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-falegname-2.webp',
+      titolo: "Il falegname: il banco",
+      titolo_en: "The carpenter: the bench",
+      descrizione: "Il banco segue la curva del muro, fatto su misura. Pialla, mazzuoli, la morsa e i trucioli ancora per terra.",
+      descrizione_en: "The bench follows the curve of the wall, made to measure. Plane, mallets, the vice, and shavings still on the floor.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-contadini-1.webp',
+      titolo: "I contadini: la tavola",
+      titolo_en: "The farmers: the table",
+      descrizione: "Una famiglia numerosa, una tavola lunga: pane, mele, zucche, la botte e i sacchi del raccolto.",
+      descrizione_en: "A large family, a long table: bread, apples, pumpkins, the barrel and the sacks of the harvest.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-contadini-2.webp',
+      titolo: "I contadini: i lettini",
+      titolo_en: "The farmers: the children's beds",
+      descrizione: "Tre lettini in fila sotto la lanterna: giallo, verde e blu. In quello blu dormono in due. Accanto c'è la culla.",
+      descrizione_en: "Three little beds in a row under the lantern: yellow, green and blue. Two children share the blue one. The cradle stands beside them.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-contadini-3.webp',
+      titolo: "I contadini: le tacche",
+      titolo_en: "The farmers: the notches",
+      descrizione: "Sul tronco di casa ci sono delle tacche: è lì che la famiglia segna quanto sono cresciuti i bambini.",
+      descrizione_en: "There are notches on the trunk of the house: that is where the family marks how much the children have grown.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-tessitori-1.webp',
+      titolo: "I tessitori: il telaio",
+      titolo_en: "The weavers: the loom",
+      descrizione: "Sul telaio a pesi sta nascendo una stoffa: il sole dietro la montagna. Sono le pietre appese in basso a tirare i fili.",
+      descrizione_en: "A cloth is being born on the warp-weighted loom: the sun behind the mountain. The stones hanging below keep the threads taut.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-tessitori-2.webp',
+      titolo: "I tessitori: la ghirlanda",
+      titolo_en: "The weavers: the garland",
+      descrizione: "Sopra il letto degli sposi, la ghirlanda di fiori di ciliegio delle nozze.",
+      descrizione_en: "Above the newlyweds' bed hangs the cherry blossom garland from their wedding.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-cacciatore-1.webp',
+      titolo: "Il cacciatore: le pelli",
+      titolo_en: "The hunter: the hides",
+      descrizione: "Le pelli tese sui telai, il cavalletto per raschiarle e il tino della concia.",
+      descrizione_en: "Hides stretched on their frames, the beam for scraping them and the tanning vat.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-cacciatore-2.webp',
+      titolo: "Il cacciatore: gli archi",
+      titolo_en: "The hunter: the bows",
+      descrizione: "Archi, faretra e racchette da neve. I palchi di cervo sono stati trovati nel bosco, dove cadono da soli: nessun trofeo.",
+      descrizione_en: "Bows, quiver and snowshoes. The antlers were found in the forest, where they fall on their own: no trophies.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-miele-1.webp',
+      titolo: "Il miele e il formaggio: la stagionatura",
+      titolo_en: "Honey and cheese: the ageing shelf",
+      descrizione: "Lo scaffale abbraccia l'angolo del muro. In alto le forme giovani, in basso quelle vecchie, più scure.",
+      descrizione_en: "The shelf hugs the corner of the wall. Young wheels at the top, older and darker ones at the bottom.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-miele-2.webp',
+      titolo: "Il miele e il formaggio: la nonna",
+      titolo_en: "Honey and cheese: the grandmother",
+      descrizione: "La seggiola della nonna, con lo scialle rosso sullo schienale e la cesta dei fagioli da sgranare.",
+      descrizione_en: "The grandmother's chair, with the red shawl over its back and the basket of beans to shell.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-anziano-1.webp',
+      titolo: "L'anziano: il gatto",
+      titolo_en: "The old man: the cat",
+      descrizione: "Vive solo, ma non del tutto: ai piedi del letto, sulla coperta rossa, dorme il suo gatto.",
+      descrizione_en: "He lives alone, but not entirely: at the foot of the bed, on the red blanket, his cat is asleep.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-anziano-2.webp',
+      titolo: "L'anziano: la partita",
+      titolo_en: "The old man: the game",
+      descrizione: "Pietre bianche e pietre nere. La partita è a metà, e l'avversario è lui stesso.",
+      descrizione_en: "White stones and black stones. The game is half played, and the opponent is himself.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-anziano-3.webp',
+      titolo: "L'anziano: la poltrona",
+      titolo_en: "The old man: the armchair",
+      descrizione: "La poltrona accanto al fuoco, il bastone e gli uccellini che intaglia nel legno, coi trucioli intorno.",
+      descrizione_en: "The armchair by the fire, the walking stick and the little birds he carves from wood, with shavings all around.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-erbe-1.webp',
+      titolo: "La curatrice delle erbe: i mazzi",
+      titolo_en: "The herb healer: the bundles",
+      descrizione: "I mazzi d'erbe appesi a testa in giù sotto il tetto, ad asciugare piano.",
+      descrizione_en: "Bundles of herbs hanging upside down beneath the roof, slowly drying.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-erbe-2.webp',
+      titolo: "La curatrice delle erbe: i vasi",
+      titolo_en: "The herb healer: the jars",
+      descrizione: "Vasi, cestini e sacchetti, ognuno al suo posto. Accanto, le erbe disegnate su fogli per riconoscerle.",
+      descrizione_en: "Jars, baskets and pouches, each in its place. Beside them, herbs drawn on sheets so they can be recognised.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-erbe-3.webp',
+      titolo: "La curatrice delle erbe: l'accoglienza",
+      titolo_en: "The herb healer: the welcome",
+      descrizione: "Due tazze e una teiera calda. Chi viene a farsi curare, prima beve con lei.",
+      descrizione_en: "Two cups and a warm teapot. Whoever comes to be healed drinks with her first.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-frutteto-1.webp',
+      titolo: "Il frutteto: il torchio",
+      titolo_en: "The orchard: the press",
+      descrizione: "La pietra appesa tira giù la trave, la trave schiaccia le mele e il succo cola nel secchio.",
+      descrizione_en: "The hanging stone pulls the beam down, the beam crushes the apples and the juice runs into the bucket.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-frutteto-2.webp',
+      titolo: "Il frutteto: le mele d'inverno",
+      titolo_en: "The orchard: winter apples",
+      descrizione: "Mele e pere stese in fila sui ripiani: così durano fino alla fine dell'inverno.",
+      descrizione_en: "Apples and pears laid out in rows on the shelves: this way they last until winter's end.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-frutteto-3.webp',
+      titolo: "Il frutteto: la torta",
+      titolo_en: "The orchard: the pie",
+      descrizione: "La torta di mele al centro della tavola, con la candela accesa e le botti del sidro alle spalle.",
+      descrizione_en: "The apple pie in the middle of the table, with a lit candle and the cider barrels behind.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-vasai-1.webp',
+      titolo: "I vasai: il forno",
+      titolo_en: "The potters: the kiln",
+      descrizione: "Il forno d'argilla dove cuociono i vasi. Le ciotole di tutto il villaggio nascono qui.",
+      descrizione_en: "The clay kiln where the pots are fired. The bowls of the whole village are born here.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-vasai-2.webp',
+      titolo: "I vasai: i colori",
+      titolo_en: "The potters: the colours",
+      descrizione: "Lui gira i vasi, lei li dipinge. Sulla tavola un vaso appena decorato, il pennello e tre colori.",
+      descrizione_en: "He throws the pots, she paints them. On the table, a freshly decorated vase, the brush and three colours.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-vasai-3.webp',
+      titolo: "I vasai: le mani",
+      titolo_en: "The potters: the hands",
+      descrizione: "Le impronte delle mani nell'argilla: quelle grandi e quelle piccole, che crescono.",
+      descrizione_en: "Handprints in clay: the big ones and the small ones, growing.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-cartai-1.webp',
+      titolo: "I cartai: il bambù",
+      titolo_en: "The papermakers: the bamboo",
+      descrizione: "Un bambù appena cominciato, il pennello ancora bagnato e i colori nelle ciotoline.",
+      descrizione_en: "A bamboo just begun, the brush still wet and the colours in their little bowls.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-cartai-2.webp',
+      titolo: "I cartai: il rotolo della valle",
+      titolo_en: "The papermakers: the valley scroll",
+      descrizione: "La valle con la sua cascata, dipinta su un rotolo. La carta la fanno loro, dalla scorza di gelso.",
+      descrizione_en: "The valley and its waterfall, painted on a scroll. They make the paper themselves, from mulberry bark.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-cartai-3.webp',
+      titolo: "I cartai: gli aquiloni",
+      titolo_en: "The papermakers: the kites",
+      descrizione: "Sopra il letto del bambino: un aquilone, un topolino e il sole, disegnati da lui. E due aquiloni veri.",
+      descrizione_en: "Above the child's bed: a kite, a little mouse and the sun, drawn by his own hand. And two real kites.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-musicisti-1.webp',
+      titolo: "I musicisti: il fuoco",
+      titolo_en: "The musicians: the fire",
+      descrizione: "Una stuoia rotonda, i cuscini e il fuoco acceso: qui la sera ci si siede ad ascoltare.",
+      descrizione_en: "A round mat, cushions and a burning fire: here, in the evening, people sit down to listen.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-musicisti-2.webp',
+      titolo: "I musicisti: le pietre che cantano",
+      titolo_en: "The musicians: the singing stones",
+      descrizione: "In fondo c'è il litofono: quindici pietre appese, ognuna con la sua nota.",
+      descrizione_en: "At the far end stands the lithophone: fifteen hanging stones, each with its own note.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-musicisti-3.webp',
+      titolo: "I musicisti: i flauti",
+      titolo_en: "The musicians: the flutes",
+      descrizione: "I flauti scavati a mano, dal più corto al più lungo, e il mantello verde pronto per uscire.",
+      descrizione_en: "Hand-carved flutes, from the shortest to the longest, and the green cloak ready for going out.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-fornai-1.webp',
+      titolo: "I fornai: il forno grande",
+      titolo_en: "The bakers: the great oven",
+      descrizione: "Il forno di tutto il villaggio, con le braci accese e la legna in ordine accanto.",
+      descrizione_en: "The oven of the whole village, with its embers glowing and the firewood neatly stacked beside it.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-fornai-2.webp',
+      titolo: "I fornai: la gallina",
+      titolo_en: "The bakers: the hen",
+      descrizione: "Cova al caldo vicino al forno, coi pulcini intorno. Sono vivi: si muovono e ti guardano.",
+      descrizione_en: "She broods in the warmth near the oven, with her chicks around her. They are alive: they move and look at you.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-fornai-3.webp',
+      titolo: "I fornai: i panini dei bambini",
+      titolo_en: "The bakers: the children's rolls",
+      descrizione: "I due bambini hanno fatto i loro panini: un riccio e una tartaruga.",
+      descrizione_en: "The two children have made their own rolls: a hedgehog and a tortoise.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-fornai-4.webp',
+      titolo: "I fornai: i tre cesti",
+      titolo_en: "The bakers: the three baskets",
+      descrizione: "Non c'è una bottega: il pane parte in tre cesti, col panno di colore diverso, e arriva casa per casa.",
+      descrizione_en: "There is no shop: the bread leaves in three baskets, each with a different coloured cloth, and reaches every home.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-tredici-1.webp',
+      titolo: "L'ultima casa: da fuori",
+      titolo_en: "The last house: from outside",
+      descrizione: "Il tetto di scandole, la ringhiera scavata nel ceppo e, in alto, la cascata.",
+      descrizione_en: "The shingle roof, the railing carved into the stump and, high above, the waterfall.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'casa-tredici-2.webp',
+      titolo: "L'ultima casa: due sedie",
+      titolo_en: "The last house: two chairs",
+      descrizione: "Una tavola piccola, due sedie vicine, una candela. Chi ci abita, per ora, resta un segreto.",
+      descrizione_en: "A small table, two chairs side by side, a candle. Who lives here remains a secret, for now.",
+      data: '2026-12-23', gruppo: 'case',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'fucina-1.webp',
+      titolo: "La fucina: il ferro nel fuoco",
+      titolo_en: "The forge: iron in the fire",
+      descrizione: "Il ferro diventa rosso nella brace, mentre il mantice soffia da dietro.",
+      descrizione_en: "The iron turns red in the embers while the bellows blow from behind.",
+      data: '2026-12-23', gruppo: 'botteghe',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'fucina-2.webp',
+      titolo: "La fucina: il focolare",
+      titolo_en: "The forge: the hearth",
+      descrizione: "Il grande focolare di pietra, la cassa del carbone e il tino dell'acqua per temprare.",
+      descrizione_en: "The great stone hearth, the coal box and the water tub for quenching.",
+      data: '2026-12-23', gruppo: 'botteghe',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'fucina-3.webp',
+      titolo: "La fucina: l'incudine",
+      titolo_en: "The forge: the anvil",
+      descrizione: "L'incudine sul suo ceppo cerchiato di ferro, coi martelli appesi a portata di mano.",
+      descrizione_en: "The anvil on its iron-bound stump, with the hammers hanging within reach.",
+      data: '2026-12-23', gruppo: 'botteghe',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'fucina-4.webp',
+      titolo: "La fucina: l'arrivo",
+      titolo_en: "The forge: arriving",
+      descrizione: "La fucina vista arrivando a piedi: dalla porta si vede già il tronco attorno a cui è costruita.",
+      descrizione_en: "The forge as you walk up to it: through the door you can already see the trunk it is built around.",
+      data: '2026-12-23', gruppo: 'botteghe',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'mulino-macina.webp',
+      titolo: "Il mulino: la macina",
+      titolo_en: "The mill: the millstone",
+      descrizione: "La macina a mano, la bilancia, i sacchi pieni e il grano appena legato.",
+      descrizione_en: "The hand millstone, the scales, the full sacks and the freshly bound wheat.",
+      data: '2026-12-23', gruppo: 'botteghe',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'mulino-forno.webp',
+      titolo: "Il mulino: il forno",
+      titolo_en: "The mill: the oven",
+      descrizione: "Il piccolo forno del mugnaio, con la pala appoggiata al muro.",
+      descrizione_en: "The miller's small oven, with the peel leaning against the wall.",
+      data: '2026-12-23', gruppo: 'botteghe',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'mulino-tavola.webp',
+      titolo: "Il mulino: la tavola",
+      titolo_en: "The mill: the table",
+      descrizione: "La casa del mugnaio finita: spighe sulla tavola e il pane che lievita sulla madia.",
+      descrizione_en: "The miller's house, finished: ears of wheat on the table and bread rising on the kneading chest.",
+      data: '2026-12-23', gruppo: 'botteghe',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'pescatore-1.webp',
+      titolo: "Il pescatore: la casa",
+      titolo_en: "The fisherman: the house",
+      descrizione: "La casa del pescatore ai piedi della roccia, vicino all'acqua, con la porta aperta e la luce accesa.",
+      descrizione_en: "The fisherman's house at the foot of the rock, near the water, with its door open and the light on.",
+      data: '2026-12-23', gruppo: 'botteghe',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'pescatore-2.webp',
+      titolo: "Il pescatore: le lanterne",
+      titolo_en: "The fisherman: the lanterns",
+      descrizione: "Di giorno fa le lanterne: una finita, una ancora scheletro, e la carta pronta sul banco.",
+      descrizione_en: "By day he makes lanterns: one finished, one still a skeleton, and the paper ready on the bench.",
+      data: '2026-12-23', gruppo: 'botteghe',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'pescatore-3.webp',
+      titolo: "Il pescatore: il letto a barca",
+      titolo_en: "The fisherman: the boat bed",
+      descrizione: "Dorme in una barca. Sopra, appeso, un pesce di legno intagliato.",
+      descrizione_en: "He sleeps in a boat. Above it hangs a carved wooden fish.",
+      data: '2026-12-23', gruppo: 'botteghe',
+      stato: 'finito',
+      senza_luogo: true
+    },
+    {
+      file: 'pescatore-4.webp',
+      titolo: "Il pescatore: i pesci al fumo",
+      titolo_en: "The fisherman: the smoked fish",
+      descrizione: "I pesci appesi ad asciugare in due file, e la griglia già sul fuoco.",
+      descrizione_en: "Fish hung to dry in two rows, and the grill already over the fire.",
+      data: '2026-12-23', gruppo: 'botteghe',
+      stato: 'finito',
+      senza_luogo: true
+    },
     {
       file: 'foto-23.webp',
       titolo: "Parata special 1: la carica",
@@ -1552,6 +2166,16 @@
   var DIARIO_VISIBILI = 5;
   var DIARIO = [
     {
+      data: '2026-12-23',
+      testo: "Acque nuove, più chiare e vive, che rispondono ai passi, ai salti e al nuoto. Nel combattimento arrivano le sei ali, gli impatti dei colpi e nemici più sciolti. Aggiunti quattro brevi filmati e dodici immagini.",
+      testo_en: "New waters, clearer and alive, that answer steps, jumps and swimming. Combat gains the six wings, blow impacts and looser enemies. Added four short clips and twelve images."
+    },
+    {
+      data: '2026-12-23',
+      testo: "Il villaggio è arredato: le tredici case, la fucina, il mulino e la casa del pescatore sono finiti, dentro e fuori. Aggiunte quarantasei immagini.",
+      testo_en: "The village is furnished: the thirteen houses, the forge, the mill and the fisherman's house are finished, inside and out. Added forty-six images."
+    },
+    {
       data: '2026-12-20',
       testo: "Aggiunto il video «Kombat», con il totem, l'albero delle abilità e le due parate special, e tredici immagini, ancora in lavorazione.",
       testo_en: "Added the video “Kombat”, with the totem, the skill tree and the two specials, and thirteen images, still in progress."
@@ -1827,7 +2451,30 @@
       }
       return r.filter(function (k) { return VIDEO[k - 1]; });
     }
+    var guardiano = ('IntersectionObserver' in window) ? new IntersectionObserver(function (voci) {
+      voci.forEach(function (v) {
+        if (v.isIntersecting) { var p = v.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.target.pause();
+      });
+    }, { threshold: 0.4 }) : null;
+    var calma = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function creaFilmato(v) {
+      var item = el('div', 'video-item');
+      var box = el('div', 'video-wrap filmato');
+      var f = document.createElement('video');
+      f.src = v.file; f.poster = v.poster; f.preload = 'none';
+      f.muted = true; f.loop = true; f.playsInline = true; f.controls = true;
+      f.setAttribute('muted', ''); f.setAttribute('playsinline', '');
+      f.setAttribute('aria-label', campo(v, 'titolo'));
+      box.appendChild(f);
+      item.appendChild(box);
+      item.appendChild(el('p', 'video-tit', campo(v, 'titolo')));
+      if (campo(v, 'descrizione')) item.appendChild(el('p', 'video-desc', campo(v, 'descrizione')));
+      if (guardiano && !calma) guardiano.observe(f);
+      return item;
+    }
     function creaVideo(k) {
+      if (VIDEO[k - 1].file) return creaFilmato(VIDEO[k - 1]);
       var item = el('div', 'video-item');
       var box = el('div', 'video-wrap');
       box.id = 'box' + k;
