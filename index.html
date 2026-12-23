@@ -2211,17 +2211,24 @@
       v.src = (box.clientWidth < box.clientHeight * 1.25) ? 'finale-piccolo.mp4' : 'finale.mp4';
       v.preload = 'auto';
       v.load();
+      cammina();
     }, { rootMargin: '1200px 0px' });
     vicino.observe(box);
-    /* cammina finche' e' davanti agli occhi, a giro infinito; se esci si ferma, se torni riprende */
+    /* cammina finche' e' davanti agli occhi, a giro infinito; se esci si ferma, se torni riprende.
+       Se il browser rifiuta (finestra nascosta, risparmio energia) resta l'immagine ferma e si riprova */
+    function cammina() {
+      if (!vista || !v.src || !v.paused || document.hidden) return;     /* mai prima di aver caricato */
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { v.poster = 'finale-poster.webp'; });
+    }
     new IntersectionObserver(function (e) {
       var r = e[e.length - 1].intersectionRatio;
-      if (r >= 0.35 && !vista) {
-        vista = true;
-        var p = v.play();
-        if (p && p.catch) p.catch(function () { v.poster = 'finale-poster.webp'; });
-      } else if (r < 0.1 && vista) { vista = false; v.pause(); }
+      if (r >= 0.35 && !vista) { vista = true; cammina(); }
+      else if (r < 0.1 && vista) { vista = false; v.pause(); }
     }, { threshold: [0, 0.1, 0.35] }).observe(box);
+    setInterval(cammina, 2000);
+    document.addEventListener('visibilitychange', cammina);
+    document.addEventListener('touchend', cammina, { passive: true });
   })();
 
   /* ===== TEMPESTA ===== */
