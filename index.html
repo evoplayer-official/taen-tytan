@@ -129,6 +129,19 @@
     line-height: 1.8;
   }
 
+  /* ===== AUGURI DI NATALE (fino al 6 gennaio) ===== */
+  .natale { max-width: 860px; margin: 0 auto 64px; }
+  .natale[hidden] { display: none; }
+  .natale-tit { margin: 0 0 18px; text-align: center; font-family: 'Cinzel', serif; font-weight: 800; font-size: clamp(1.15rem, 3.4vw, 1.6rem); letter-spacing: .06em; color: #F2E2B6; }
+  .natale-video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 1px solid rgba(223, 200, 142, .45); border-radius: 6px; overflow: hidden; background: #0b0806; cursor: pointer; box-shadow: 0 14px 46px rgba(0, 0, 0, .6), 0 0 44px rgba(223, 168, 92, .16); }
+  .natale-video:focus-visible { outline: 2px solid #F2E2B6; outline-offset: 4px; }
+  .natale-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .natale-invito { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); padding: 10px 22px; border: 1px solid rgba(223, 200, 142, .7); border-radius: 999px; background: rgba(12, 8, 5, .78); color: #F2E2B6; font-family: 'Cinzel', serif; font-weight: 800; font-size: clamp(.82rem, 2.6vw, 1.05rem); white-space: nowrap; transition: opacity .5s ease; }
+  .natale.va .natale-invito { opacity: 0; }
+  .natale-parole { min-height: 3.4em; margin: 16px auto 0; padding: 0 12px; text-align: center; color: #F2E2B6; font-size: clamp(1.1rem, 3.6vw, 1.4rem); line-height: 1.5; opacity: 0; transition: opacity .45s ease; }
+  .natale-parole.si { opacity: 1; }
+  .natale-parole b { display: block; font-family: 'Cinzel', serif; font-size: .72em; letter-spacing: .14em; color: #DFC88E; }
+
   /* ===== VIDEO ===== */
   .video-wrap {
     position: relative;
@@ -818,7 +831,7 @@
     40%      { opacity: 0.8; transform: scale(1); }
   }
   .ing-entra:hover { color: #F2E2B6; text-shadow: 0 0 18px rgba(223, 200, 142, 0.6); }
-  /* (23/12, idea di Marco) al posto del rettangolo il tronco visto dall'alto: quasi nero, e la stessa luce del nome ne scopre gli anelli */
+  /* (23/12) al posto del rettangolo il tronco visto dall'alto: quasi nero, e la stessa luce del nome ne scopre gli anelli */
   .ing-entra:focus { outline: none; }
   .ing-entra:focus-visible > span:last-child { text-decoration: underline; text-underline-offset: 0.5em; text-decoration-thickness: 1px; }
   .ing-legno { position: absolute; left: 50%; top: 50%; width: min(1180px, 96vw); aspect-ratio: 1800 / 1160; transform: translate(-50%, -50%); pointer-events: none; transition: opacity 0.9s ease; }
@@ -1080,6 +1093,15 @@
 
   <p class="quote" data-i18n="quote">«La cosa più grande della tua vita non si lascia guardare intera, eppure ci stai dentro.»</p>
 
+  <section class="natale" id="natale" hidden>
+    <p class="natale-tit" data-i18n="natale_tit">C'è un regalo per te</p>
+    <button type="button" class="natale-video" id="natale-video">
+      <video src="auguri-beran.mp4" poster="auguri-beran.webp" preload="none" playsinline tabindex="-1"></video>
+      <span class="natale-invito" data-i18n="natale_apri">Apri il pacco</span>
+    </button>
+    <p class="natale-parole" id="natale-parole" aria-live="polite"></p>
+  </section>
+
   <p class="section-title" data-i18n="mondo_titolo">Il mondo</p>
   <p class="gallery-sub"><span data-i18n="lavori">Lavori in corso</span> · <span data-i18n="ultimo_agg">ultimo aggiornamento</span>: <span id="aggiornamento"></span></p>
   <div id="galleria"></div>
@@ -1140,7 +1162,7 @@
      Le date si scrivono nel formato  AAAA-MM-GG  (es. 2026-11-15):
      la pagina le mostra da sola nella lingua giusta.
      ===================================================================== */
-  var AGGIORNATO = '2026-12-23';
+  var AGGIORNATO = '2026-12-24';
 
   /* video dell'ingresso: grande per i computer, leggero per i telefoni */
   var VIDEO_LOGO = 'intro-logo.mp4';
@@ -2285,6 +2307,8 @@
       ing_entra: 'Entra', ing_salta: 'Salta', ing_sito: 'Vai al sito',
         tagline: "Un videogioco in costruzione",
         quote: "«La cosa più grande della tua vita non si lascia guardare intera, eppure ci stai dentro.»",
+        natale_tit: "C'è un regalo per te", natale_apri: "Apri il pacco", natale_ancora: "Guarda ancora",
+        natale_1: "Buon Natale, viandante.", natale_2: "La valle si sta svegliando, pietra dopo pietra.", natale_3: "Quando sarà pronta… ti aspetto.",
         mondo_titolo: "Il mondo",
         lavori: "Lavori in corso",
         ultimo_agg: "ultimo aggiornamento",
@@ -2316,6 +2340,8 @@
       ing_entra: 'Enter', ing_salta: 'Skip', ing_sito: 'Go to the site',
         tagline: "A video game under construction",
         quote: "«The greatest thing in your life will not let itself be seen whole, and yet you are inside it.»",
+        natale_tit: "There is a gift for you", natale_apri: "Open the gift", natale_ancora: "Watch again",
+        natale_1: "Merry Christmas, traveler.", natale_2: "The valley is waking, stone by stone.", natale_3: "When it is ready… I will be waiting for you.",
         mondo_titolo: "The world",
         lavori: "Work in progress",
         ultimo_agg: "last updated",
@@ -2487,7 +2513,28 @@
     /* quali gruppi sono aperti (solo in memoria della pagina, nulla viene salvato):
        all'inizio è aperto solo il più recente */
     var aperte = {};
-    if (ordine.length) aperte[chiave(FOTO[ordine[0]])] = true;
+    var NATALE = new Date() < new Date(2027, 0, 7);   /* fino all'Epifania: in vista gli auguri, tutti i gruppi chiusi */
+    if (ordine.length && !NATALE) aperte[chiave(FOTO[ordine[0]])] = true;
+
+    /* gli auguri: video e musica partono insieme, col clic; le parole stanno qui sotto, nella lingua di chi legge */
+    var natale = document.getElementById('natale'), natBtn = document.getElementById('natale-video'), natVid = natBtn.querySelector('video'), natTxt = document.getElementById('natale-parole');
+    var NAT_TEMPI = [[7.6, 9.85, 'natale_1'], [9.95, 13.6, 'natale_2'], [13.8, 18.2, 'natale_3']], natOra = '';
+    natale.hidden = !NATALE;
+    function natParole(forza) {
+      var t = natVid.currentTime, k = '';
+      NAT_TEMPI.forEach(function (x) { if (t >= x[0] && t < x[1]) k = x[2]; });
+      if (k === natOra && !forza) return;
+      natOra = k;
+      natTxt.classList.toggle('si', !!k);
+      if (k) { natTxt.textContent = ''; natTxt.appendChild(el('b', '', 'Beran')); natTxt.appendChild(document.createTextNode(ui(k))); }
+    }
+    natBtn.addEventListener('click', function () {
+      if (natVid.paused) { var p = natVid.play(); if (p && p.catch) p.catch(function () { natale.classList.remove('va'); }); } else natVid.pause();
+    });
+    natVid.addEventListener('play', function () { natale.classList.add('va'); });
+    natVid.addEventListener('pause', function () { natale.classList.remove('va'); });
+    natVid.addEventListener('timeupdate', function () { natParole(); });
+    natVid.addEventListener('ended', function () { natBtn.querySelector('.natale-invito').setAttribute('data-i18n', 'natale_ancora'); natBtn.querySelector('.natale-invito').textContent = ui('natale_ancora'); natVid.load(); natParole(); });
 
     function disegnaGalleria() {
       galleria.innerHTML = '';
@@ -2653,6 +2700,7 @@
       for (var i = 0; i < els.length; i++) {
         els[i].textContent = ui(els[i].getAttribute('data-i18n'));
       }
+      if (natOra) natParole(true);
       agg.textContent = data(AGGIORNATO, 'long');
 
       disegnaGalleria();
@@ -2774,7 +2822,7 @@
   (function () {
     var cv = document.getElementById('beran'), g = cv.getContext('2d');
     var N = 14, COL = 5, FERMO = 0.14, OMBRA = 0.028;
-    /* (23/12, Marco) una sola luce, sfumata, inclinata, che gli cammina addosso di lato: da destra a sinistra, poi da sinistra a destra.
+    /* (23/12) una sola luce, sfumata, inclinata, che gli cammina addosso di lato: da destra a sinistra, poi da sinistra a destra.
        La foto cambia con lei (da dove arriva la luce), cosi' le ombre si spostano mentre passa */
     var LARGA = 0.085, PENDE = 0.38, FORZA = 0.86, VISO = 0.485;
     var img = new Image(), pronto = false, corre = 0, w = 0, h = 0;
@@ -2830,7 +2878,7 @@
       if (calmo) luce(VISO, 0.8); else disegna(0, FERMO);
       if (calmo) return;
       /* da destra a sinistra, un attimo di buio, poi da sinistra a destra */
-      var passando = false, presentato = false;      /* (Marco) solo una volta, andata e ritorno: poi lo mostrano soltanto i lampi */
+      var passando = false, presentato = false;      /* solo una volta, andata e ritorno: poi lo mostrano soltanto i lampi */
       function passa(k, da) {
         var x = da > 0 ? 1.18 - 1.36 * k : -0.18 + 1.36 * k;
         luce(x, FORZA);
