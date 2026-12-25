@@ -129,6 +129,24 @@
     line-height: 1.8;
   }
 
+  /* ===== FATTO PER LINUX ===== */
+  .linux { margin: 24px auto 88px; text-align: center; font-family: 'Cinzel', serif; }
+  .linux p { margin: 0; }
+  .linux-per { display: block; font-size: clamp(.9rem, 2.6vw, 1.15rem); letter-spacing: .42em; margin-right: -.42em; text-transform: uppercase; color: #d8d2c2; }
+  .linux b { display: block; font-weight: 900; font-size: clamp(4.1rem, 21vw, 10.5rem); line-height: 1.12; letter-spacing: .05em; margin-right: -.05em; text-transform: uppercase; color: #E7C477; background: linear-gradient(178deg, #fffaf0 14%, #f6dfa4 34%, #cf9f4c 52%, #8a5f22 60%, #e9c57a 72%, #fff0c6 88%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .85)) drop-shadow(0 0 26px rgba(255, 205, 120, .22)); }
+  /* effetto: ferro spento, il fulmine lo colpisce, arroventa, resta oro */
+  .linux.buio .linux-per { opacity: 0; } .linux.buio b { filter: grayscale(1) brightness(.13); }
+  .linux.acceso .linux-per { animation: lx-per 1.6s ease-out both; } .linux.acceso b { animation: lx-oro 3.6s 1.3s ease-out both; }
+  @keyframes lx-per { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes lx-oro {
+    0% { filter: grayscale(1) brightness(.13); }
+    3% { filter: grayscale(1) brightness(3) drop-shadow(0 0 40px #bcd4ff); }
+    8% { filter: grayscale(1) brightness(.22); }
+    12%, 22% { filter: grayscale(1) brightness(3.4) drop-shadow(0 0 60px #bcd4ff); }
+    55% { filter: grayscale(0) brightness(1.35) drop-shadow(0 0 34px rgba(255, 140, 40, .75)); }
+    100% { filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .85)) drop-shadow(0 0 26px rgba(255, 205, 120, .22)); } }
+  @media (prefers-reduced-motion: reduce) { .linux.acceso .linux-per, .linux.acceso b { animation: none; } }
+
   /* ===== AUGURI DI NATALE (fino al 6 gennaio) ===== */
   .natale { max-width: 860px; margin: 0 auto 64px; }
   .natale[hidden] { display: none; }
@@ -1092,6 +1110,10 @@
   <p class="tagline" data-i18n="tagline">Un videogioco in costruzione</p>
 
   <p class="quote" data-i18n="quote">«La cosa più grande della tua vita non si lascia guardare intera, eppure ci stai dentro.»</p>
+
+  <section class="linux">
+    <p><span class="linux-per" data-i18n="linux_1">fatto per</span> <b>Linux</b></p>
+  </section>
 
   <section class="natale" id="natale" hidden>
     <p class="natale-tit" data-i18n="natale_tit">C'è un regalo per te</p>
@@ -2307,6 +2329,7 @@
       ing_entra: 'Entra', ing_salta: 'Salta', ing_sito: 'Vai al sito',
         tagline: "Un videogioco in costruzione",
         quote: "«La cosa più grande della tua vita non si lascia guardare intera, eppure ci stai dentro.»",
+        linux_1: "fatto per",
         natale_tit: "C'è un regalo per te", natale_apri: "Apri il pacco", natale_ancora: "Guarda ancora",
         natale_1: "Buon Natale, viandante.", natale_2: "La valle si sta svegliando, pietra dopo pietra.", natale_3: "Quando sarà pronta… ti aspetto.",
         mondo_titolo: "Il mondo",
@@ -2340,6 +2363,7 @@
       ing_entra: 'Enter', ing_salta: 'Skip', ing_sito: 'Go to the site',
         tagline: "A video game under construction",
         quote: "«The greatest thing in your life will not let itself be seen whole, and yet you are inside it.»",
+        linux_1: "made for",
         natale_tit: "There is a gift for you", natale_apri: "Open the gift", natale_ancora: "Watch again",
         natale_1: "Merry Christmas, traveler.", natale_2: "The valley is waking, stone by stone.", natale_3: "When it is ready… I will be waiting for you.",
         mondo_titolo: "The world",
@@ -3225,6 +3249,19 @@
     window.dopoIngresso(function () {
       setTimeout(function () { colpisci(); prossimo(); }, 1500);
     });
+  })();
+</script>
+<script>
+  /* FATTO PER LINUX: si accende col fulmine quando arriva sullo schermo (senza script resta acceso) */
+  (function () {
+    var s = document.querySelector('.linux'), ing = document.getElementById('ingresso'); if (!s || !('IntersectionObserver' in window)) return;
+    s.classList.add('buio');
+    var o = new IntersectionObserver(function (v) {
+      if (!v[v.length - 1].isIntersecting) return;
+      if (ing && ing.isConnected && getComputedStyle(ing).display !== 'none' && getComputedStyle(ing).visibility !== 'hidden') { o.disconnect(); setTimeout(function () { o.observe(s); }, 400); return; }
+      o.disconnect(); setTimeout(function () { s.classList.remove('buio'); s.classList.add('acceso'); }, 350);
+    }, { threshold: 0.7 });
+    o.observe(s);
   })();
 </script>
 </body>
